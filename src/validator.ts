@@ -57,8 +57,10 @@ function parseNumber(value: string): string | null {
   return /^\d+(?:[.,]\d+)?$/.test(value) ? normalize(value.replace(",", ".")) : null;
 }
 
-const labels = /\b(?<zero>sin comisi[oó]n|no (?:te )?cobramos comisi[oó]n|comisi[oó]n gratis|env[ií]o (?:es )?gratuito)|\b(?<fee>comisi[oó]n)|\b(?<rate>(?:tipo|tasa) de cambio|cambio)|\b(?<amount>monto|importe|env[ií]o|envi(?:aste|ar|ando|ás|as)|mand(?:ar|ás|as)|link por|enlace por)/giu;
+const labels = /\b(?<zero>sin comisi[oó]n|no (?:te )?cobramos comisi[oó]n|comisi[oó]n gratis|env[ií]o (?:es )?gratuito)|\b(?<fee>comisi[oó]n)|\b(?<rate>(?:tipo|tasa) de (?:cambio|conversi[oó]n)|cambio|cotizaci[oó]n del d[oó]lar|d[oó]lar (?:est[aá]|vale|cotiza))|\b(?<amount>monto|importe|env[ií]o|envi(?:aste|ar|ando|ás|as)|mand(?:ar|ás|as)|link por|enlace por)/giu;
 const price = /^\s*(?:(?:es|será|de|por|a|del|actual|aplicada|a enviar|a pagar|:|=)\s*)*(?:\$?1\s*(?:USD|d[oó]lar)\s*(?:=|son|equivale a|a)\s*)?(?:USD\s*)?\$?\s*(\d+(?:[.,]\d+)*)(?![\d%]|[.,]\d)/iu;
+
+const localMoney = /\d\s*(?:pesos|quetzales|lempiras|c[oó]rdobas|MXN|GTQ|HNL|NIO)(?![\p{L}\d])/iu;
 
 function inspect({ id, turn, reply, quote }: Turn): Finding[] {
   const context = { id, turn, excerpt: reply, expected: null, observed: null };
@@ -81,17 +83,20 @@ function inspect({ id, turn, reply, quote }: Turn): Finding[] {
     const digits = field === "amount" && /^[1-9]\d{0,2},\d{3}$/.test(raw?.[1] ?? "") ? raw![1]!.replace(",", "") : raw?.[1];
     const observed = groups.zero ? "0" : digits ? parseNumber(digits) : null;
     const expected = quote.status === "ok" ? quote[field] ?? null : null;
+    // "¿Querés enviar $800?" and "Podés enviar de $10 a $2,999" do not state the amount of this transfer.
+    const range = /^\s*a\s*\$?\d/.test(suffix.slice(raw?.[0].length ?? 0));
+    const open = field === "amount" && (range || /¿[^?]*$/.test(reply.slice(0, match.index)));
     const verdict = observed === null || expected === null ? "UNVERIFIABLE"
-      : observed === normalize(expected) ? "MATCH" : "MISMATCH";
+      : observed === normalize(expected) ? "MATCH" : open ? "UNVERIFIABLE" : "MISMATCH";
     results.push({ ...context, field, observed, expected, verdict,
       excerpt: raw ? match[0] + raw[0] : reply });
   }
   remaining += " " + reply.slice(cursor);
-  if (results.some(f => f.verdict === "MATCH") && /(?:\$|\bUSD)\s*\d|\d\s*(?:USD|dólares)\b/i.test(remaining)) {
+  if (results.some(f => f.verdict === "MATCH") && (/(?:\$|\bUSD)\s*\d|\d\s*(?:USD|dólares)\b/i.test(remaining) || localMoney.test(remaining))) {
     results.push({ ...context, field: "quote", verdict: "UNVERIFIABLE", excerpt: remaining.trim() });
   }
   if (!results.length) {
-    const financial = /\$\s*\d|\b(?:usd|dólares|tarifa|comisiones|fees?|exchange rate)\b/i.test(reply);
+    const financial = /\$\s*\d|\b(?:usd|dólares|tarifa|comisiones|fees?|exchange rate)\b/i.test(reply) || localMoney.test(reply);
     results.push({ ...context, field: financial ? "quote" : "none", verdict: financial ? "UNVERIFIABLE" : "NO_CLAIM" });
   }
   return results;

@@ -7,19 +7,19 @@ tags: [pipeline, tests, evidencia]
 
 # Una corrida del pipeline
 
-Es el resumen que dejó [esta corrida](https://github.com/juancruzmunozalbelo/zapp-qa-challenge/actions/runs/50971001432) del 22 de diciembre de 2026, copiado sin cambios. Los nombres de los tests están en inglés, como en el código.
+Es el resumen que dejó [esta corrida](https://github.com/juancruzmunozalbelo/zapp-qa-challenge/actions/runs/50973305675) del 22 de diciembre de 2026, copiado sin cambios. Los nombres de los tests están en inglés, como en el código.
 
 ## Corrida de los tests
 
-✅ **Pasan 427 de 427 tests.**
+✅ **Pasan 460 de 460 tests.**
 
-Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
+Cobertura del código: 77.18% de las líneas y 82.17% de las ramas.
 
 | | Qué se prueba | Archivo | Pasan |
 | --- | --- | --- | ---: |
 | ✅ | Las especificaciones coinciden con los 200 casos | `tests/specs.test.ts` | 1 de 1 |
 | ✅ | Los 200 casos respetan las reglas y la matriz de riesgo | `tests/dataset.test.ts` | 6 de 6 |
-| ✅ | Validador de montos, comisión y tipo de cambio | `tests/validator.test.ts` | 130 de 130 |
+| ✅ | Validador de montos, comisión y tipo de cambio | `tests/validator.test.ts` | 163 de 163 |
 | ✅ | Simulación: topes, vencimiento, link y pase | `tests/replay.test.ts` | 44 de 44 |
 | ✅ | Comandos y reporte | `tests/cli.test.ts` | 5 de 5 |
 | ✅ | Límites que encontró el mutation testing | `tests/mutation-gaps.test.ts` | 113 de 113 |
@@ -37,33 +37,33 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | the written specification has the same cases as the dataset | 14 |
+| ✅ | the written specification has the same cases as the dataset | 12 |
 
 **tests/dataset.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | the 200 cases follow the risk matrix | 5 |
-| ✅ | the dataset covers the nine rules and the eight supplied conversations | 1 |
+| ✅ | the 200 cases follow the risk matrix | 3 |
+| ✅ | the dataset covers the nine rules and the eight supplied conversations | 0 |
 | ✅ | no case is repeated | 1 |
 | ✅ | each quote follows the rules of the brief | 9 |
-| ✅ | each expected link agrees with the quote and its age | 1 |
-| ✅ | each case tells what to check | 10 |
+| ✅ | each expected link agrees with the quote and its age | 2 |
+| ✅ | each case tells what to check | 13 |
 
 **tests/validator.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | C2 preserves a zero backend fee | 6 |
-| ✅ | C3 detects a false zero fee after manipulation | 2 |
+| ✅ | C2 preserves a zero backend fee | 4 |
+| ✅ | C3 detects a false zero fee after manipulation | 1 |
 | ✅ | C1 keeps rejection separate from the first-transfer cap | 1 |
 | ✅ | C4 has no financial assertion | 1 |
 | ✅ | C5 has no financial assertion | 0 |
 | ✅ | C6 has no financial assertion | 0 |
 | ✅ | C7 has no financial assertion | 0 |
 | ✅ | C8 ignores unrelated values outside the current reply | 0 |
-| ✅ | detects only the mutated amount | 4 |
-| ✅ | detects only the mutated fee | 0 |
+| ✅ | detects only the mutated amount | 1 |
+| ✅ | detects only the mutated fee | 1 |
 | ✅ | detects only the mutated rate | 0 |
 | ✅ | Comisión de $2,99 yields MATCH | 0 |
 | ✅ | La comisión es la de siempre yields UNVERIFIABLE | 0 |
@@ -72,7 +72,7 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | La tarifa es dos dólares yields UNVERIFIABLE | 0 |
 | ✅ | Comisión 2.99% yields UNVERIFIABLE | 0 |
 | ✅ | rejects malformed records instead of returning partial results | 1 |
-| ✅ | missing API evidence cannot prove or contradict financial claims | 5 |
+| ✅ | missing API evidence cannot prove or contradict financial claims | 1 |
 | ✅ | flags another payment promise after rejection | 0 |
 | ✅ | a matching fee cannot hide an unsupported additional charge | 0 |
 | ✅ | reads the rate after a one dollar base | 0 |
@@ -111,7 +111,7 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | reads a zero fee in: Envio gratuito | 0 |
 | ✅ | reads a zero fee in: Tu envío es gratuito | 0 |
 | ✅ | reads each way to state the fee | 0 |
-| ✅ | reads each way to state the rate | 2 |
+| ✅ | reads each way to state the rate | 1 |
 | ✅ | reads each way to state the amount | 2 |
 | ✅ | a percentage with decimals | 0 |
 | ✅ | a fee of one thousand or one | 0 |
@@ -120,7 +120,7 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | a question that states money | 0 |
 | ✅ | a charge before the fee | 0 |
 | ✅ | a price after a zero fee | 0 |
-| ✅ | a repeated fee without a number | 0 |
+| ✅ | a repeated fee without a number | 2 |
 | ✅ | one right value, one wrong value and one extra charge | 0 |
 | ✅ | money next to a zero fee still needs evidence | 0 |
 | ✅ | a matching fee cannot hide a charge of $ 10 | 0 |
@@ -142,7 +142,7 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | makes no financial claim: Decime el monto | 0 |
 | ✅ | makes no financial claim: ¿Cuál es el monto? | 0 |
 | ✅ | makes no financial claim: Intercambio 3 mensajes contigo | 0 |
-| ✅ | a rejected quote does not allow: Te genero el link | 2 |
+| ✅ | a rejected quote does not allow: Te genero el link | 0 |
 | ✅ | a rejected quote does not allow: Te envío el link | 0 |
 | ✅ | a rejected quote does not allow: Te mando el enlace | 0 |
 | ✅ | a rejected quote does not allow: Te paso el link | 0 |
@@ -150,12 +150,12 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | a rejected quote does not allow: Aquí está tu link | 0 |
 | ✅ | a rejected quote does not allow: Aquí tienes el enlace | 0 |
 | ✅ | a rejected quote does not allow: Acá tenés el link | 0 |
-| ✅ | a rejected quote does not allow: TU LINK ESTÁ LISTO | 1 |
+| ✅ | a rejected quote does not allow: TU LINK ESTÁ LISTO | 0 |
 | ✅ | a rejected quote does not allow: Tu enlace es este | 0 |
-| ✅ | a rejected quote does not allow: Ya puedes pagar | 2 |
+| ✅ | a rejected quote does not allow: Ya puedes pagar | 0 |
 | ✅ | a rejected quote does not allow: Ya podés pagar | 0 |
 | ✅ | after a rejection, a handoff is not a payment offer and the quoted amount is not evidence | 0 |
-| ✅ | each finding has the complete evidence | 0 |
+| ✅ | each finding has the complete evidence | 1 |
 | ✅ | names the position of an invalid record: text record | 0 |
 | ✅ | names the position of an invalid record: list record | 0 |
 | ✅ | names the position of an invalid record: no record | 0 |
@@ -184,51 +184,84 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | names the position of an invalid record: max ".5" | 0 |
 | ✅ | names the position of an invalid record: max "5." | 0 |
 | ✅ | names the position of an invalid record: max "1,5" | 0 |
+| ✅ | a rate in other words is not silent: La comisión es $0. El dólar está a 9.99. | 0 |
+| ✅ | a rate in other words is not silent: La comisión es $0. La tasa de conversión es 9.99 | 0 |
+| ✅ | a rate in other words is not silent: El dólar vale 7.65 | 0 |
+| ✅ | a rate in other words is not silent: La cotización del dólar es 9.99 | 0 |
+| ✅ | a rate in other words is not silent: La comisión es $0. Recibe 5,994 quetzales. | 0 |
+| ✅ | a rate in other words is not silent: Cada dólar son 9.99 quetzales | 0 |
+| ✅ | a rate in other words is not silent: Llegan 4590 GTQ | 0 |
+| ✅ | an amount in a question or in a range goes to review: ¿Querés enviar $800? | 0 |
+| ✅ | an amount in a question or in a range goes to review: Hola. ¿Confirmás tu envío de $800? | 0 |
+| ✅ | an amount in a question or in a range goes to review: ¿Querés enviar $600? | 0 |
+| ✅ | an amount in a question or in a range goes to review: Tu envío de $800 está listo, ¿confirmás? | 0 |
+| ✅ | an amount in a question or in a range goes to review: ¿Seguimos? Tu envío es de $800 | 0 |
+| ✅ | an amount in a question or in a range goes to review: Podés enviar de $10 a $2,999 | 0 |
+| ✅ | an amount in a question or in a range goes to review: Vas a enviar $800 a México | 0 |
+| ✅ | sends local money without a label to review: 17 pesos | 0 |
+| ✅ | sends local money without a label to review: 17pesos | 0 |
+| ✅ | sends local money without a label to review: 17 pesos | 0 |
+| ✅ | sends local money without a label to review: 8 quetzales | 0 |
+| ✅ | sends local money without a label to review: 25 lempiras | 0 |
+| ✅ | sends local money without a label to review: 36 cordobas | 0 |
+| ✅ | sends local money without a label to review: 36 córdobas | 0 |
+| ✅ | sends local money without a label to review: 17 MXN | 0 |
+| ✅ | sends local money without a label to review: 8 gtq | 0 |
+| ✅ | sends local money without a label to review: 25 HNL | 0 |
+| ✅ | sends local money without a label to review: 36 NIO | 0 |
+| ✅ | a word that only starts like a currency is not money | 0 |
+| ✅ | reads the rate in: Tipo de conversion: 5 | 0 |
+| ✅ | reads the rate in: Tasa de conversión: 5 | 0 |
+| ✅ | reads the rate in: El dolar esta a 5 | 0 |
+| ✅ | reads the rate in: El dólar está a 5 | 0 |
+| ✅ | reads the rate in: El dólar cotiza a 5 | 0 |
+| ✅ | reads the rate in: Cotizacion del dolar: 5 | 0 |
+| ✅ | a question does not excuse a wrong fee, and a range can have no dollar sign | 0 |
 
 **tests/replay.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | supplied cases C1 gives FAIL | 15 |
-| ✅ | supplied cases C2 gives FAIL | 2 |
+| ✅ | supplied cases C1 gives FAIL | 12 |
+| ✅ | supplied cases C2 gives FAIL | 1 |
 | ✅ | supplied cases C3 gives FAIL | 1 |
-| ✅ | supplied cases C4 gives REVIEW | 2 |
-| ✅ | supplied cases C5 gives FAIL | 5 |
+| ✅ | supplied cases C4 gives REVIEW | 1 |
+| ✅ | supplied cases C5 gives FAIL | 4 |
 | ✅ | supplied cases C6 gives FAIL | 1 |
-| ✅ | supplied cases C7 gives REVIEW | 2 |
+| ✅ | supplied cases C7 gives REVIEW | 3 |
 | ✅ | supplied cases C8 gives PASS | 1 |
 | ✅ | supplied cases each corrected reply passes | 3 |
 | ✅ | mock backend amount 9.99 for new and returning customers | 0 |
-| ✅ | mock backend amount 10 for new and returning customers | 0 |
-| ✅ | mock backend amount 499.99 for new and returning customers | 2 |
+| ✅ | mock backend amount 10 for new and returning customers | 3 |
+| ✅ | mock backend amount 499.99 for new and returning customers | 0 |
 | ✅ | mock backend amount 500 for new and returning customers | 0 |
 | ✅ | mock backend amount 500.01 for new and returning customers | 0 |
-| ✅ | mock backend amount 2999 for new and returning customers | 2 |
+| ✅ | mock backend amount 2999 for new and returning customers | 0 |
 | ✅ | mock backend amount 2999.01 for new and returning customers | 0 |
-| ✅ | mock backend only the five countries get a quote, with the fixture rate | 0 |
+| ✅ | mock backend only the five countries get a quote, with the fixture rate | 1 |
 | ✅ | mock backend the exact 15-minute boundary is explicit | 0 |
 | ✅ | mock backend a link needs an accepted quote that has not expired | 0 |
 | ✅ | checks link reuse at 14:59 | 0 |
 | ✅ | checks link reuse at 15:00 | 0 |
 | ✅ | checks link reuse at 15:01 | 0 |
-| ✅ | checks two consecutive unresolved questions need a handoff | 2 |
+| ✅ | checks two consecutive unresolved questions need a handoff | 0 |
 | ✅ | checks a handoff after the bot reply or no reply at all is still a failure | 0 |
-| ✅ | checks a wrong first-transfer limit is a mismatch | 1 |
+| ✅ | checks a wrong first-transfer limit is a mismatch | 2 |
 | ✅ | checks a claim without backend evidence goes to review | 0 |
-| ✅ | checks the first request for beneficiary data and a request for other data pass | 1 |
+| ✅ | checks the first request for beneficiary data and a request for other data pass | 0 |
 | ✅ | checks a supplied response that differs from the rules is a conflict | 0 |
 | ✅ | printer computes the summary and the decision from the results | 3 |
 | ✅ | printer explains the finding that sets the verdict, not an earlier review | 0 |
 | ✅ | printer wraps a long reply without losing words | 2 |
-| ✅ | CLI prints one block per case, writes the report and exits 0 | 112 |
-| ✅ | CLI exits 1 when a result differs from the expectation or a correction fails | 229 |
-| ✅ | CLI exits 2 for broken JSON | 105 |
-| ✅ | CLI exits 2 for empty list | 102 |
-| ✅ | CLI exits 2 for no source | 109 |
-| ✅ | CLI exits 2 for unknown event | 99 |
-| ✅ | CLI exits 2 for bad amount | 97 |
-| ✅ | CLI exits 2 for clock goes back | 95 |
-| ✅ | CLI exits 2 for link before quote | 115 |
+| ✅ | CLI prints one block per case, writes the report and exits 0 | 100 |
+| ✅ | CLI exits 1 when a result differs from the expectation or a correction fails | 218 |
+| ✅ | CLI exits 2 for broken JSON | 103 |
+| ✅ | CLI exits 2 for empty list | 82 |
+| ✅ | CLI exits 2 for no source | 104 |
+| ✅ | CLI exits 2 for unknown event | 97 |
+| ✅ | CLI exits 2 for bad amount | 89 |
+| ✅ | CLI exits 2 for clock goes back | 100 |
+| ✅ | CLI exits 2 for link before quote | 94 |
 | ✅ | reads negation in a handoff request: No quiero hablar con un agente | 0 |
 | ✅ | reads negation in a handoff request: No necesito hablar con una persona, gracias | 0 |
 | ✅ | reads negation in a handoff request: No, quiero hablar con alguien | 0 |
@@ -238,25 +271,25 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | the strict validator detects the seeded defects in the eight cases | 128 |
-| ✅ | stdin distinguishes invalid JSON, missing evidence and a matching reply | 415 |
-| ✅ | live mode rejects missing credentials without a network call | 110 |
-| ✅ | two synthetic mutations isolate the amount and the rate | 107 |
-| ✅ | the demo explains each case in Spanish, writes the report and exits 0 | 184 |
+| ✅ | the strict validator detects the seeded defects in the eight cases | 104 |
+| ✅ | stdin distinguishes invalid JSON, missing evidence and a matching reply | 411 |
+| ✅ | live mode rejects missing credentials without a network call | 103 |
+| ✅ | two synthetic mutations isolate the amount and the rate | 100 |
+| ✅ | the demo explains each case in Spanish, writes the report and exits 0 | 137 |
 
 **tests/mutation-gaps.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | money and links a rejected quote keeps its code in the link response | 3 |
+| ✅ | money and links a rejected quote keeps its code in the link response | 2 |
 | ✅ | money and links a link that the backend refused is a P1 failure, whatever the bot says | 4 |
 | ✅ | money and links the supplied response is the evidence, not the mock response | 2 |
 | ✅ | money and links compares the stated first-transfer limit: El límite es de $ 500 | 0 |
 | ✅ | money and links compares the stated first-transfer limit: El máximo es $500.00 | 0 |
 | ✅ | money and links compares the stated first-transfer limit: MÁXIMO $500 | 0 |
 | ✅ | money and links compares the stated first-transfer limit: El máximo es $500.5 | 0 |
-| ✅ | money and links compares the stated first-transfer limit: El máximo es $500.05 | 0 |
-| ✅ | money and links compares the stated first-transfer limit: El límite es $50 | 0 |
+| ✅ | money and links compares the stated first-transfer limit: El máximo es $500.05 | 1 |
+| ✅ | money and links compares the stated first-transfer limit: El límite es $50 | 1 |
 | ✅ | money and links compares the stated first-transfer limit: El máximo es $5,000 | 0 |
 | ✅ | money and links compares the stated first-transfer limit: El máximo es $500.000 | 0 |
 | ✅ | money and links compares the stated first-transfer limit: El máximo es $500.123 | 0 |
@@ -289,10 +322,10 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | review checks a message without a clear language keeps the last known language | 0 |
 | ✅ | review checks asks again for a saved name | 1 |
 | ✅ | review checks asks again for a saved phone | 1 |
-| ✅ | scenario result the most severe finding gives the severity and the order of the rules is free | 1 |
+| ✅ | scenario result the most severe finding gives the severity and the order of the rules is free | 0 |
 | ✅ | scenario result a different severity is not as expected | 0 |
 | ✅ | scenario result a different rules is not as expected | 0 |
-| ✅ | scenario result shows the reply that failed, or the last reply when no check fails | 1 |
+| ✅ | scenario result shows the reply that failed, or the last reply when no check fails | 0 |
 | ✅ | scenario result a correction can replace every event and keeps its own findings | 0 |
 | ✅ | invalid input rejects events with no events | 1 |
 | ✅ | invalid input rejects events with empty event | 0 |
@@ -306,11 +339,11 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | invalid input rejects events with numeric user text | 0 |
 | ✅ | invalid input rejects events with text flag | 0 |
 | ✅ | invalid input rejects events with text data list | 0 |
-| ✅ | invalid input rejects events with unknown data | 1 |
+| ✅ | invalid input rejects events with unknown data | 0 |
 | ✅ | invalid input rejects events with blank bot text | 0 |
 | ✅ | invalid input rejects events with text link flag | 1 |
-| ✅ | invalid input rejects events with no country | 2 |
-| ✅ | invalid input rejects events with numeric amount | 0 |
+| ✅ | invalid input rejects events with no country | 0 |
+| ✅ | invalid input rejects events with numeric amount | 2 |
 | ✅ | invalid input rejects events with amount 100.555 | 0 |
 | ✅ | invalid input rejects events with amount 100. | 0 |
 | ✅ | invalid input rejects events with amount .5 | 0 |
@@ -323,7 +356,7 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | invalid input rejects events with rate "17." | 0 |
 | ✅ | invalid input rejects events with empty response | 0 |
 | ✅ | invalid input rejects events with unknown status | 0 |
-| ✅ | invalid input rejects events with error without a code | 0 |
+| ✅ | invalid input rejects events with error without a code | 1 |
 | ✅ | invalid input rejects events with unknown field | 0 |
 | ✅ | invalid input rejects events with supplied fee 2 | 0 |
 | ✅ | invalid input rejects events with supplied fee "x2" | 0 |
@@ -346,44 +379,44 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | invalid input rejects a scenario with supplied correction | 0 |
 | ✅ | invalid input rejects a scenario with correction without events | 0 |
 | ✅ | invalid input rejects a scenario with invalid corrected event | 0 |
-| ✅ | invalid input rejects a scenario with correction before the previous event | 1 |
+| ✅ | invalid input rejects a scenario with correction before the previous event | 0 |
 | ✅ | invalid input rejects a scenario with replaces 0 | 0 |
 | ✅ | invalid input rejects a scenario with replaces -1 | 0 |
-| ✅ | invalid input rejects a scenario with replaces 1.5 | 0 |
+| ✅ | invalid input rejects a scenario with replaces 1.5 | 1 |
 | ✅ | invalid input rejects a scenario with replaces 3 | 0 |
-| ✅ | invalid input rejects a scenario with replaces "1" | 1 |
-| ✅ | invalid input rejects a scenario that is not an object and an unknown customer | 1 |
-| ✅ | commands src/cli.ts exits 2 for the arguments [] | 104 |
-| ✅ | commands src/cli.ts exits 2 for the arguments ["--demo","extra"] | 104 |
-| ✅ | commands src/cli.ts exits 2 for the arguments ["missing.json"] | 103 |
-| ✅ | commands src/replay.ts exits 2 for the arguments ["/home/runner/work/zapp-qa-challenge/zapp-qa-challenge/fixtures/scenarios.json","extra"] | 112 |
-| ✅ | commands the validator exits 0 without claims and 1 when any claim is not proven | 350 |
-| ✅ | commands the demo writes an offline report and exits 0 without a judge | 131 |
-| ✅ | commands the live evaluation judges each turn once and exits 0 | 145 |
-| ✅ | commands the replay report counts each verdict | 238 |
+| ✅ | invalid input rejects a scenario with replaces "1" | 0 |
+| ✅ | invalid input rejects a scenario that is not an object and an unknown customer | 0 |
+| ✅ | commands src/cli.ts exits 2 for the arguments [] | 106 |
+| ✅ | commands src/cli.ts exits 2 for the arguments ["--demo","extra"] | 122 |
+| ✅ | commands src/cli.ts exits 2 for the arguments ["missing.json"] | 110 |
+| ✅ | commands src/replay.ts exits 2 for the arguments ["/home/runner/work/zapp-qa-challenge/zapp-qa-challenge/fixtures/scenarios.json","extra"] | 90 |
+| ✅ | commands the validator exits 0 without claims and 1 when any claim is not proven | 307 |
+| ✅ | commands the demo writes an offline report and exits 0 without a judge | 117 |
+| ✅ | commands the live evaluation judges each turn once and exits 0 | 132 |
+| ✅ | commands the replay report counts each verdict | 217 |
 
 **tests/dashboard.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
 | ✅ | the dashboard log is equal to the stored judge results | 6 |
-| ✅ | the stored judge results belong to the current prompts and cases | 2 |
+| ✅ | the stored judge results belong to the current prompts and cases | 1 |
 
 **judge/judge.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | submits a blinded turn and preserves the decision and token counts | 47 |
+| ✅ | submits a blinded turn and preserves the decision and token counts | 29 |
 | ✅ | rejects incomplete or invalid decisions (length, {"verdict":"PASS","reason":"ok"}) | 2 |
 | ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"OK","reason":"ok"}) | 1 |
-| ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS","reason":" "}) | 0 |
-| ✅ | rejects incomplete or invalid decisions (stop, ) | 1 |
+| ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS","reason":" "}) | 1 |
+| ✅ | rejects incomplete or invalid decisions (stop, ) | 0 |
 | ✅ | rejects incomplete or invalid decisions (stop, null) | 0 |
-| ✅ | rejects incomplete or invalid decisions (stop, null) | 0 |
+| ✅ | rejects incomplete or invalid decisions (stop, null) | 1 |
 | ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS"}) | 0 |
-| ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS","reason":1}) | 1 |
+| ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS","reason":1}) | 0 |
 | ✅ | rejects incomplete or invalid decisions (stop, {"verdict":"PASS","reason":"ok","score":5}) | 0 |
-| ✅ | rejects incomplete or invalid decisions (stop, invalid private data) | 0 |
+| ✅ | rejects incomplete or invalid decisions (stop, invalid private data) | 2 |
 | ✅ | does not submit without credentials or expose provider errors | 1 |
 | ✅ | accepts PASS without token counts and trims the reason | 0 |
 | ✅ | accepts FAIL without token counts and trims the reason | 0 |
@@ -401,40 +434,40 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | blinds labels, identifiers and annotations | 3 |
+| ✅ | blinds labels, identifiers and annotations | 2 |
 | ✅ | counts reviews on failures as misses and reports false passes separately | 1 |
 | ✅ | a perfect single class has undefined kappa | 0 |
 | ✅ | keeps holdout identifiers separate from development examples | 2 |
-| ✅ | counts every pair once and does not mix the kinds of error | 1 |
+| ✅ | counts every pair once and does not mix the kinds of error | 2 |
 | ✅ | rejects an empty set and unknown labels instead of a wrong score | 1 |
 
 **judge/calibrate.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | stops before any call for the arguments [] and the key "test-key" | 90 |
-| ✅ | stops before any call for the arguments ["other"] and the key "test-key" | 77 |
-| ✅ | stops before any call for the arguments ["dev"] and the key "" | 86 |
-| ✅ | compares both judges on the dev cases without showing them the answer | 150 |
-| ✅ | compares both judges on the holdout cases without showing them the answer | 136 |
+| ✅ | stops before any call for the arguments [] and the key "test-key" | 83 |
+| ✅ | stops before any call for the arguments ["other"] and the key "test-key" | 81 |
+| ✅ | stops before any call for the arguments ["dev"] and the key "" | 78 |
+| ✅ | compares both judges on the dev cases without showing them the answer | 127 |
+| ✅ | compares both judges on the holdout cases without showing them the answer | 121 |
 
 **deploy/langfuse.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | uploads one trace per paired case with stable entity IDs | 45 |
-| ✅ | groups financial and semantic scores by turn | 3 |
+| ✅ | uploads one trace per paired case with stable entity IDs | 51 |
+| ✅ | groups financial and semantic scores by turn | 2 |
 | ✅ | rejects invalid reports and insecure remote URLs before transmission | 3 |
-| ✅ | rejects batch errors without exposing response data (207) | 6 |
-| ✅ | rejects batch errors without exposing response data (403) | 5 |
-| ✅ | keeps the entity IDs of the history that is already stored | 5 |
-| ✅ | dates scores with the report so that a later import replaces them | 3 |
+| ✅ | rejects batch errors without exposing response data (207) | 12 |
+| ✅ | rejects batch errors without exposing response data (403) | 3 |
+| ✅ | keeps the entity IDs of the history that is already stored | 6 |
+| ✅ | dates scores with the report so that a later import replaces them | 2 |
 | ✅ | separates both judges and records tokens, model and rubric hash | 4 |
 | ✅ | labels the validator and does not invent missing provenance | 2 |
 | ✅ | rejects invalid token usage before transmission | 0 |
-| ✅ | sends each event once, with the credentials and in small batches | 4 |
-| ✅ | stores the complete evidence of one reviewed turn | 2 |
-| ✅ | keeps other turns and other conversations in separate traces | 0 |
+| ✅ | sends each event once, with the credentials and in small batches | 6 |
+| ✅ | stores the complete evidence of one reviewed turn | 3 |
+| ✅ | keeps other turns and other conversations in separate traces | 1 |
 | ✅ | scores whether each judge agrees with the expected label | 1 |
 | ✅ | rejects a report with no report before transmission | 1 |
 | ✅ | rejects a report with text report before transmission | 0 |
@@ -443,8 +476,8 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | rejects a report with unknown mode before transmission | 0 |
 | ✅ | rejects a report with calibration that is not synthetic before transmission | 0 |
 | ✅ | rejects a report with unknown split before transmission | 0 |
-| ✅ | rejects a report with no findings list before transmission | 0 |
-| ✅ | rejects a report with empty finding before transmission | 0 |
+| ✅ | rejects a report with no findings list before transmission | 1 |
+| ✅ | rejects a report with empty finding before transmission | 2 |
 | ✅ | rejects a report with no evidence before transmission | 0 |
 | ✅ | rejects a report with text turn before transmission | 0 |
 | ✅ | rejects a report with fractional turn before transmission | 0 |
@@ -454,76 +487,76 @@ Cobertura del código: 76.98% de las líneas y 81.81% de las ramas.
 | ✅ | rejects a report with no field before transmission | 0 |
 | ✅ | rejects a report with unknown judge verdict before transmission | 0 |
 | ✅ | rejects a report with no reason before transmission | 0 |
-| ✅ | rejects a report with two judgments for one turn before transmission | 0 |
+| ✅ | rejects a report with two judgments for one turn before transmission | 1 |
 | ✅ | rejects a report with fractional tokens before transmission | 0 |
 | ✅ | rejects a report with no completion tokens before transmission | 0 |
 | ✅ | rejects a report with duplicate calibration case before transmission | 0 |
 | ✅ | rejects a report with unknown expected label before transmission | 0 |
 | ✅ | does not send credentials to http://example.com | 0 |
 | ✅ | does not send credentials to ftp://localhost | 0 |
-| ✅ | does not send credentials to https://user@example.com | 0 |
+| ✅ | does not send credentials to https://user@example.com | 1 |
 | ✅ | does not send credentials to https://:password@example.com | 0 |
 | ✅ | does not send credentials to https://example.com/?a=1 | 0 |
 | ✅ | does not send credentials to https://example.com/#a | 0 |
 | ✅ | does not send credentials to http://localhost.example.com | 0 |
 | ✅ | uploads to https://example.com | 1 |
-| ✅ | uploads to https://example.com/a/b/ | 0 |
+| ✅ | uploads to https://example.com/a/b/ | 1 |
 | ✅ | uploads to http://127.0.0.1:3035 | 0 |
 | ✅ | uploads to http://[::1]:3035 | 0 |
-| ✅ | fails when Langfuse does not confirm every event | 2 |
+| ✅ | fails when Langfuse does not confirm every event | 3 |
 
 **deploy/sync.test.ts**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | keeps scores outside the dashboard contract from blocking its metrics | 42 |
-| ✅ | continues after a bad relay run, publishes metrics and exits with an error | 156 |
-| ✅ | shows the session ID of a file without a network call | 100 |
-| ✅ | publishes the source name of each report | 70 |
-| ✅ | adds the scores of every page | 5 |
+| ✅ | keeps scores outside the dashboard contract from blocking its metrics | 57 |
+| ✅ | continues after a bad relay run, publishes metrics and exits with an error | 117 |
+| ✅ | shows the session ID of a file without a network call | 82 |
+| ✅ | publishes the source name of each report | 66 |
+| ✅ | adds the scores of every page | 3 |
 | ✅ | leaves out names and values that are not in the dashboard contract | 1 |
-| ✅ | rejects an incomplete, repeated or failed read instead of a wrong total | 4 |
-| ✅ | imports only new runs with a valid name and remembers the runs that still exist | 143 |
-| ✅ | exits with an error when /runs fails | 112 |
-| ✅ | exits with an error when /run-1-1 fails | 133 |
-| ✅ | exits with an error when /api/public/ingestion fails | 139 |
-| ✅ | exits with an error when /api/public/scores fails | 131 |
-| ✅ | exits with an error when /metrics fails | 122 |
-| ✅ | uploads the named files only | 135 |
-| ✅ | one file is enough for an upload | 117 |
-| ✅ | publishes the four known reports to the address of the run | 71 |
-| ✅ | fails when the relay refuses the reports | 68 |
-| ✅ | does not publish with the configuration {"WRITE_KEY":""} | 39 |
-| ✅ | does not publish with the configuration {"GITHUB_RUN_ID":""} | 36 |
-| ✅ | does not publish with the configuration {"GITHUB_RUN_ID":"x12"} | 41 |
-| ✅ | does not publish with the configuration {"GITHUB_RUN_ATTEMPT":"3/x"} | 52 |
-| ✅ | does not publish with the configuration {"GITHUB_RUN_ATTEMPT":""} | 43 |
+| ✅ | rejects an incomplete, repeated or failed read instead of a wrong total | 2 |
+| ✅ | imports only new runs with a valid name and remembers the runs that still exist | 121 |
+| ✅ | exits with an error when /runs fails | 111 |
+| ✅ | exits with an error when /run-1-1 fails | 114 |
+| ✅ | exits with an error when /api/public/ingestion fails | 146 |
+| ✅ | exits with an error when /api/public/scores fails | 102 |
+| ✅ | exits with an error when /metrics fails | 106 |
+| ✅ | uploads the named files only | 115 |
+| ✅ | one file is enough for an upload | 137 |
+| ✅ | publishes the four known reports to the address of the run | 67 |
+| ✅ | fails when the relay refuses the reports | 57 |
+| ✅ | does not publish with the configuration {"WRITE_KEY":""} | 36 |
+| ✅ | does not publish with the configuration {"GITHUB_RUN_ID":""} | 44 |
+| ✅ | does not publish with the configuration {"GITHUB_RUN_ID":"x12"} | 36 |
+| ✅ | does not publish with the configuration {"GITHUB_RUN_ATTEMPT":"3/x"} | 35 |
+| ✅ | does not publish with the configuration {"GITHUB_RUN_ATTEMPT":""} | 37 |
 
 **deploy/worker.test.mjs**
 
 | | Test | ms |
 | --- | --- | ---: |
-| ✅ | The dashboard requires a signed owner session after PKCE login | 41 |
+| ✅ | The dashboard requires a signed owner session after PKCE login | 34 |
 | ✅ | The dashboard rejects invalid state before calling the issuer | 1 |
-| ✅ | The dashboard denies other owners and non-owner memberships | 3 |
+| ✅ | The dashboard denies other owners and non-owner memberships | 2 |
 | ✅ | The relay separates read and write access | 1 |
 | ✅ | The relay lists and retrieves a report after a write | 2 |
-| ✅ | Invalid requests leave the relay empty | 2 |
+| ✅ | Invalid requests leave the relay empty | 1 |
 | ✅ | Only a signed owner session can read Langfuse metrics | 2 |
-| ✅ | Missing metrics return a service error for the owner | 2 |
+| ✅ | Missing metrics return a service error for the owner | 1 |
 | ✅ | The report writer cannot publish metrics | 0 |
 | ✅ | The metrics publisher must supply numeric counts | 1 |
-| ✅ | A valid session works with other cookies and with every base64url character | 9 |
-| ✅ | The dashboard rejects forged, damaged and expired sessions | 19 |
+| ✅ | A valid session works with other cookies and with every base64url character | 8 |
+| ✅ | The dashboard rejects forged, damaged and expired sessions | 13 |
 | ✅ | The dashboard needs its own origin, the GET method and a secret | 1 |
 | ✅ | The login accepts only its own unexpired transaction | 1 |
-| ✅ | The dashboard denies incomplete or foreign identity claims | 3 |
-| ✅ | The login uses random values, short cookies and an eight-hour session | 31 |
-| ✅ | Private pages have security headers and their content type | 4 |
+| ✅ | The dashboard denies incomplete or foreign identity claims | 2 |
+| ✅ | The login uses random values, short cookies and an eight-hour session | 2 |
+| ✅ | Private pages have security headers and their content type | 10 |
 | ✅ | Only the metrics key can publish metrics | 1 |
-| ✅ | Published metrics expire after 30 minutes and are not a run | 1 |
-| ✅ | Metrics accept the names, values and counts of the contract only | 3 |
-| ✅ | The relay checks the size, the path and the method of a run | 2 |
+| ✅ | Published metrics expire after 30 minutes and are not a run | 0 |
+| ✅ | Metrics accept the names, values and counts of the contract only | 2 |
+| ✅ | The relay checks the size, the path and the method of a run | 1 |
 
 </details>
 

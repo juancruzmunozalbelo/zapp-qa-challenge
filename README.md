@@ -65,6 +65,6 @@ Las últimas cuatro no van en el ZIP.
 ## Límites
 
 - La consigna trae resúmenes de las charlas. Reconstruí lo que faltaba, y [scenarios.json](fixtures/scenarios.json) marca qué vino de Zapp (`supplied`) y qué agregué (`synthetic`).
-- El validador entiende frases explícitas en español. Si el bot lo dice con otras palabras, el error se le puede escapar. Detecta C1, C2 y C3; vencimientos y pases los revisa la simulación.
+- El validador entiende frases explícitas en español. Si el bot lo dice con otras palabras, el error se le puede escapar: que no marque nada no alcanza para aprobar. Detecta C1, C2 y C3; vencimientos y pases los revisa la simulación.
 - Escribí los 200 casos con ayuda de IA. Los tests controlan que respeten las reglas del ejercicio; falta correrlos contra el bot.
 - Al juez lo probé dos veces con 24 casos sintéticos y un solo modelo. Acertó 47 de 48. Con instrucciones generales, el mismo modelo acertó 27.

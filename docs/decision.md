@@ -68,7 +68,7 @@ Depende de hasta dónde llega el error.
 | Mensaje que recibe el cliente | Ningún error conocido |
 | Borrador del modelo, antes del control | Hasta 1%; el objetivo es 0.01% |
 
-El mínimo de 99% en montos se mide sobre el borrador. Solo vale si un control frena el error antes de que llegue al cliente. El [validador](validador.md) de este repo no cumple esa función: corre después, sobre charlas guardadas.
+El 99% en montos se mide sobre el borrador del modelo, y el 100%, sobre lo que recibe el cliente. Son dos mediciones, cada una con su cantidad de casos, y para hacerlas hay que guardar el mensaje antes y después del control. El 99% solo vale si ese control existe. El [validador](validador.md) de este repo no cumple esa función: corre después, sobre charlas guardadas.
 
 Una falla como C3 o C5 frena siempre, con cualquier porcentaje.
 
@@ -82,14 +82,15 @@ Yo recomiendo desde QA. La última palabra es del negocio.
 
 ## Si el negocio la necesita igual
 
-Un cliente estratégico, un contrato o una fecha pueden justificar una salida con condiciones. Esa decisión es del dueño, y yo pediría:
+Un cliente estratégico, un contrato o una fecha pueden justificar una salida con condiciones. Sería salir sin haber llegado a todos los mínimos. Esa decisión es del dueño, y yo pediría:
 
+- que los cuatro arreglos de arriba ya estén funcionando, porque una persona que mira la charla no llega a frenar un mensaje;
 - que salga solo para ese cliente;
 - que haya personas mirando las charlas;
 - que el dueño firme el riesgo sabiendo cuánto cuesta esperar y cuánto pueden costar los errores;
 - que alguien pueda volver a la v1 en el momento.
 
-Si se puede pagar con un link vencido, o si la diferencia la termina pagando el cliente, no saldría ni así. Las cinco fallas hay que arreglarlas en cualquier caso.
+Si se puede pagar con un link vencido, o si la diferencia la termina pagando el cliente, no saldría ni así.
 
 ## Cómo se publica
 

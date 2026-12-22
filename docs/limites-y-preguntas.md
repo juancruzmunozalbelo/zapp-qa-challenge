@@ -24,7 +24,7 @@ Hoy no la publicaría. Estas respuestas podrían cambiar eso:
 
 | Pregunta | Cómo cambia mi decisión |
 | --- | --- |
-| ¿Hay un cliente estratégico o una fecha que obligue a salir con esta v2? | Aceptaría una [salida con condiciones](decision.md): solo para ese cliente y con personas mirando las charlas |
+| ¿Hay un cliente estratégico o una fecha que obligue a salir con esta v2? | Aceptaría una [salida con condiciones](decision.md): con los arreglos hechos, solo para ese cliente y con personas mirando las charlas |
 | ¿Cuánto gana Zapp si sale ahora y cuánto pierde si espera los arreglos? | Si esperar sale barato, primero se arregla. Si se cae un contrato, hay algo que discutir |
 | Si el bot promete comisión $0 y se cobran $2.99, ¿quién pone la diferencia? | Si la pone Zapp, es un costo que se calcula. Si la paga el cliente, no sale |
 | ¿Se puede pagar con un link vencido? | Si se puede, C6 es P0 y no hay excepción |

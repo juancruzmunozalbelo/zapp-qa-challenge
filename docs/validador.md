@@ -53,7 +53,8 @@ Ojo con `NO_CLAIM`: solo dice que no había datos de plata para comparar. C5 y C
 ## Qué no hace
 
 - No revisa idioma, pase a una persona, vencimiento ni memoria.
-- Reconoce frases explícitas en español. Otra forma de decirlo se le puede escapar.
+- Reconoce frases explícitas en español. Otra forma de decirlo se le puede escapar, así que un resultado limpio no aprueba la respuesta.
+- Si el monto está en una pregunta («¿Querés enviar $800?») o en un rango, lo manda a revisar.
 - No busca la cotización: hay que darle cada respuesta junto con la vigente.
 - No está conectado al bot, así que no frena mensajes en producción.
 
@@ -65,7 +66,7 @@ Recibe una lista JSON con `id`, `turn`, `reply` y `quote`. Los montos, las comis
 
 | Código de salida | Significado |
 | --- | --- |
-| 0 | Solo hay `MATCH` o `NO_CLAIM` |
+| 0 | No encontró diferencias: solo hay `MATCH` o `NO_CLAIM` |
 | 1 | Hay algo para revisar |
 | 2 | Entrada inválida o error de ejecución |
 

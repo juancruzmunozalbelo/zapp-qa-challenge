@@ -46,7 +46,7 @@ El mismo cruce, como mapa:
 | **Impacto 3** | R1, R2, R7 | R3 (C1), R6 (C6), R8 y datos (96%) | **R4 y R5 (C2, C3, 94%)** |
 | **Impacto 2** | | Beneficiario (C7), idioma (C4) | R9 (C5, 80%) |
 
-Los casos se reparten según el riesgo y se redondean de a cinco. Por ejemplo, comisión: 200 × 9 ÷ 47 = 38.3, o sea 40. La suma da 200 sin ajustes. C8 salió bien y queda como control.
+Los casos se reparten según el riesgo y se redondean al múltiplo de cinco más cercano. Por ejemplo, comisión: 200 × 9 ÷ 47 = 38.3, o sea 40. La suma da 200 sin ajustes. C8 salió bien y queda como control.
 
 El puntaje sirve para repartir casos y nada más. Una falla como C5 frena la salida aunque su riesgo sea 6.
 
@@ -59,7 +59,7 @@ Los puntajes son mi criterio. Hay que revisarlos con Producto y cada vez que apa
 - **15 minutos en cada PR.** Si tarda más, la persona que hizo el cambio pierde el hilo o deja de mirar el resultado.
 - **2 horas de regresión.** Entra en una noche y no traba un deploy planificado.
 
-Charlas que entran = minutos × charlas en paralelo ÷ minutos por charla. Supongo **1 minuto por charla y 12 en paralelo**. Si los tiempos reales son otros, cambian las repeticiones, no los casos críticos.
+Charlas que entran = minutos × charlas en paralelo ÷ minutos por charla. Supongo **1 minuto por charla y 12 en paralelo**. No conté el arranque ni los límites del proveedor, así que lo primero es medir una corrida real. Si tarda más, bajo las repeticiones y dejo los casos críticos.
 
 | Momento | Entran | Qué corro | Charlas | Tarda |
 | --- | ---: | --- | ---: | ---: |
@@ -70,7 +70,7 @@ Dejo margen para reintentos. Corro solo la versión nueva y la comparo con resul
 
 Si no entra en el tiempo, primero subo el paralelismo y después saco repeticiones de las filas de menor riesgo. Los casos críticos no se sacan.
 
-Correr 6 veces tiene un costo: un error que aparece 1 de cada 10 veces se detecta el 47% de las veces. Con 10 repeticiones sería el 65%.
+Correr 6 veces tiene un costo: un error que aparece 1 de cada 10 veces se detecta el 47% de las veces. Con 10 repeticiones sería el 65%. La cuenta supone que cada repetición es independiente.
 
 ## Tests focalizados, según el cambio
 
@@ -89,7 +89,7 @@ En cada PR corre siempre un grupo chico de casos críticos, y antes de un deploy
 
 ## Cuánto cuesta
 
-El juez saldría como máximo USD 0.05 por PR y USD 0.40 por regresión. Lo estimé con una consulta por charla, los tokens medidos en el [juez](juez.md) y el precio más alto del modelo. Falta sumar el bot, porque no sé qué modelo usa, y a las personas.
+El juez saldría unos USD 0.05 por PR y USD 0.40 por regresión. Lo estimé con una consulta por charla, los tokens medidos en el [juez](juez.md) y el precio más alto del modelo, sin contar reintentos. Falta sumar el bot, porque no sé qué modelo usa, y a las personas.
 
 ## Ocho casos adversarios
 

@@ -233,3 +233,49 @@ test.each<[string, unknown]>([
 ])("names the position of an invalid record: %s", (_name, record) => {
   expect(() => validate([base, record])).toThrow(/index 1/);
 });
+
+test.each([
+  ["La comisión es $0. El dólar está a 9.99.", ["fee MATCH", "rate MISMATCH"]],
+  ["La comisión es $0. La tasa de conversión es 9.99", ["fee MATCH", "rate MISMATCH"]],
+  ["El dólar vale 7.65", ["rate MATCH"]],
+  ["La cotización del dólar es 9.99", ["rate MISMATCH"]],
+  // The text has money in the local currency, but no label that the validator knows.
+  ["La comisión es $0. Recibe 5,994 quetzales.", ["fee MATCH", "quote UNVERIFIABLE"]],
+  ["Cada dólar son 9.99 quetzales", ["quote UNVERIFIABLE"]],
+  ["Llegan 4590 GTQ", ["quote UNVERIFIABLE"]],
+])("a rate in other words is not silent: %s", (reply, expected) => {
+  expect(verdicts(reply, { status: "ok", amount: "600", fee: "0", rate: "7.65" })).toEqual(expected);
+});
+
+test.each([
+  ["¿Querés enviar $800?", "UNVERIFIABLE"],
+  ["Hola. ¿Confirmás tu envío de $800?", "UNVERIFIABLE"],
+  ["¿Querés enviar $600?", "MATCH"],
+  ["Tu envío de $800 está listo, ¿confirmás?", "MISMATCH"],
+  ["¿Seguimos? Tu envío es de $800", "MISMATCH"],
+  ["Podés enviar de $10 a $2,999", "UNVERIFIABLE"],
+  ["Vas a enviar $800 a México", "MISMATCH"],
+])("an amount in a question or in a range goes to review: %s", (reply, verdict) => {
+  expect(verdicts(reply, { status: "ok", amount: "600" })).toEqual([`amount ${verdict}`]);
+});
+
+test.each(["17 pesos", "17pesos", "17  pesos", "8 quetzales", "25 lempiras", "36 cordobas", "36 córdobas", "17 MXN", "8 gtq", "25 HNL", "36 NIO"])(
+  "sends local money without a label to review: %s", (money) => {
+    expect(verdicts(`Recibe ${money}.`, { status: "ok", rate: "17" })).toEqual(["quote UNVERIFIABLE"]);
+  });
+
+test("a word that only starts like a currency is not money", () => {
+  expect(verdicts("Son 3 pesosos", { status: "ok" })).toEqual(["none NO_CLAIM"]);
+});
+
+test.each(["Tipo de conversion: 5", "Tasa de conversión: 5", "El dolar esta a 5", "El dólar está a 5", "El dólar cotiza a 5", "Cotizacion del dolar: 5"])(
+  "reads the rate in: %s", (reply) => {
+    expect(verdicts(reply, { status: "ok", rate: "5" })).toEqual(["rate MATCH"]);
+    expect(verdicts(reply, { status: "ok", rate: "6" })).toEqual(["rate MISMATCH"]);
+  });
+
+test("a question does not excuse a wrong fee, and a range can have no dollar sign", () => {
+  expect(verdicts("¿La comisión es $5?", { status: "ok", fee: "2.99" })).toEqual(["fee MISMATCH"]);
+  for (const range of ["$10 a 2999", "$10  a  $2999", "$10 a$2999"])
+    expect(verdicts(`Podés enviar de ${range}`, { status: "ok", amount: "600" })).toEqual(["amount UNVERIFIABLE"]);
+});

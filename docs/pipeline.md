@@ -10,7 +10,7 @@ tags: [pipeline, ci, tests]
 Corre en GitHub Actions con cada PR y con cada cambio en `main`. Si un paso falla, el PR queda en rojo y el dashboard no se publica.
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[PR o cambio en main] --> B[Tipos]
   B --> C[Tests y cobertura]
   C --> D[Ocho conversaciones]
@@ -42,7 +42,7 @@ El verde quiere decir que el código de este repo funciona. La v2 del bot sigue 
 Es una propuesta. Se suman las corridas contra el bot, con los casos y los tiempos del [plan de pruebas](plan-de-pruebas.md).
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[Cambio en el bot] --> B[Tests del código]
   B --> C[En el PR: 50 casos × 3]
   C --> D[Antes del deploy: 200 casos, 1,080 charlas]
