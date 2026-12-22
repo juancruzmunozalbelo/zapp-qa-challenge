@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Métricas · Zapp QA</title>
+<style>
+:root{color-scheme:light dark;
+--page:light-dark(#f6f8fd,#101418);--card:light-dark(#fff,#1a1f25);--tone:light-dark(#e9f0fb,#252d36);--line:light-dark(#e3e8f0,#2d353f);
+--ink:light-dark(#191919,#efefef);--ink2:light-dark(#595959,#a8a8a8);--blue:light-dark(#257de0,#338ced);--gray:light-dark(#8a8a8a,#8f8f8f);
+--pri:light-dark(#d6e6ff,#16406f);--on-pri:light-dark(#0b2f5c,#d6e6ff);--err:light-dark(#ffdad6,#6e1a1c);--on-err:light-dark(#7a1014,#ffdad6);
+--ok:light-dark(#d3f2d6,#17451f);--on-ok:light-dark(#0c4a18,#c9f2cd);--good:light-dark(#006c10,#53c556);--bad:light-dark(#b3262a,#ff8a87)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.45 Roboto,"Google Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,p,ul{margin:0}h1,h2{text-wrap:balance}ul{list-style:none;padding:0}
+h1{font-size:clamp(28px,4.4vw,46px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
+h2{font-size:18px;line-height:1.3}
+small,.muted,main p{color:var(--ink2)}small{font-size:13px;display:block}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.ic{width:20px;height:20px;fill:currentColor;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--card);color:var(--ink);padding:12px;z-index:1}
+
+/* Navigation */
+main,.bar{width:min(920px,100% - 32px);margin-inline:auto}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:72px}.brand{font-size:18px}
+header nav{display:flex;gap:4px;background:var(--tone);border-radius:99px;padding:4px}
+button,.tab{font:inherit;font-size:15px;font-weight:600;color:var(--ink2);background:none;border:0;border-radius:99px;padding:10px 14px;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button:hover,.tab:hover{color:var(--ink);background:var(--line)}
+main button,::file-selector-button{background:var(--pri);color:var(--on-pri);padding-inline:20px}
+[aria-current]{background:var(--pri);color:var(--on-pri)}
+#more{border:0;border-radius:20px;background:var(--card);padding:8px;box-shadow:0 4px 24px #0004}#more .tab{display:flex}
+@supports(position-area:block-end){#more{inset:auto;margin:8px 0;position-area:block-end span-inline-start}}
+
+/* Sheets */
+main{padding-block:20px 40px;view-transition-name:sheet}
+section{scroll-margin-top:200px}
+.head,.line{display:flex;align-items:center;justify-content:space-between;gap:12px}.head{gap:20px;margin-bottom:24px}
+.with,.nogo,.chip{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+.nogo{flex:none;font-size:22px;font-weight:750;white-space:nowrap;border-radius:99px;padding:12px 24px 12px 18px;background:var(--err);color:var(--on-err)}
+.panel{background:var(--card);border-radius:28px;padding:24px 28px;min-width:0;box-shadow:0 1px 2px #0b2f5c1a,0 2px 8px #0b2f5c0f}
+.foot{margin-top:16px;font-size:14px}.sheet h2{margin:36px 0 14px}.sheet h2 small{display:inline;font-weight:400;margin-left:6px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+details{margin-top:16px;font-size:14px}summary{cursor:pointer;color:var(--ink2);padding:12px 0;width:fit-content}.scroll{overflow-x:auto}
+
+
+/* Metrics */
+h1{font-size:clamp(24px,3vw,32px)}h2{font-size:16px}.head{margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpis>div,.panel{background:var(--card);border-radius:20px;box-shadow:0 1px 2px #0b2f5c1a,0 2px 8px #0b2f5c0f}
+.kpis>div{padding:16px 18px;font-size:14px;color:var(--ink2)}.kpis strong{display:block;font-size:30px;line-height:1.15;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.panel{padding:20px 22px;min-width:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}.grid .wide{grid-column:1/-1}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:var(--ink2);margin-top:4px}.key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.v1{background:var(--gray)}.v2{background:var(--blue)}.bad-fill{background:var(--bad)}
+.rows{margin-top:14px;display:grid;gap:10px}.row{display:grid;grid-template-columns:minmax(96px,34%) 1fr 58px;gap:10px;align-items:center;font-size:14px;border-radius:8px}
+.row>span{overflow-wrap:anywhere}.bars{display:grid;gap:2px}.bars i{height:10px;border-radius:0 4px 4px 0;min-width:1px}.bars.one i{height:16px}
+.vals{display:grid;gap:2px;font-size:13px;line-height:13px;font-variant-numeric:tabular-nums;text-align:right}
+.cols{display:flex;align-items:flex-end;gap:2px;height:140px;margin-top:18px;border-bottom:1px solid var(--line)}.cols i{flex:1;border-radius:4px 4px 0 0;min-width:0}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:6px}
+.matrix{table-layout:fixed;margin-top:8px;border-collapse:separate;border-spacing:3px}.matrix th,.matrix td{border:0;padding:6px 2px;text-align:center;font-size:13px}.matrix tbody th{text-align:left}
+.matrix td{background:var(--tone);border-radius:10px;font-size:18px;height:46px;color:var(--ink2)}.matrix .hit{background:var(--pri);color:var(--on-pri);font-weight:700}.matrix .miss{background:var(--err);color:var(--on-err);font-weight:700}
+.heat{display:grid;grid-template-columns:110px repeat(24,minmax(20px,1fr));gap:3px;margin-top:14px;font-size:12px;min-width:700px;align-items:center}.heat b{font-weight:400;color:var(--ink2);text-align:center;font-size:11px}
+.heat i{height:26px;border-radius:5px;font-style:normal;display:grid;place-items:center}.heat .hit{background:var(--pri);color:var(--on-pri)}.heat .miss{background:var(--err);color:var(--on-err);font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:end}.filters label{font-size:13px;color:var(--ink2)}
+select{display:block;font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 10px;margin-top:4px}
+.log{max-height:560px;overflow:auto;padding:0}.log table{font-size:13px;min-width:820px}.log th,.log td{padding:9px 12px;vertical-align:top}.log thead th{position:sticky;top:0;background:var(--card)}.log .num{text-align:right}.log td:nth-child(-n+2){white-space:nowrap}
+.tag{display:inline-block;border-radius:99px;padding:1px 9px;font-weight:600;background:var(--tone)}.tag.miss{background:var(--err);color:var(--on-err)}
+.src{font-size:13px;margin-top:14px}
+#tip{position:fixed;z-index:2;pointer-events:none;background:var(--ink);color:var(--page);font-size:13px;padding:6px 10px;border-radius:8px;max-width:280px;white-space:pre-line}
+
+@media(max-width:560px){.bar{flex-wrap:wrap;gap:8px 0;padding-block:10px 6px}.brand,header nav{width:100%}header nav{justify-content:space-between}.tab{padding:10px}.kpis{grid-template-columns:1fr 1fr}.panel{padding:16px}.log{padding:0}}
+
+/* Sheet changes move in the direction of travel */
+@keyframes out-l{to{transform:translateX(-40px);opacity:0}}@keyframes in-r{from{transform:translateX(40px);opacity:0}}
+@keyframes out-r{to{transform:translateX(40px);opacity:0}}@keyframes in-l{from{transform:translateX(-40px);opacity:0}}
+::view-transition-old(sheet),::view-transition-new(sheet){animation-duration:.25s;animation-timing-function:ease-out}
+html:active-view-transition-type(forward)::view-transition-old(sheet){animation-name:out-l}
+html:active-view-transition-type(forward)::view-transition-new(sheet){animation-name:in-r}
+html:active-view-transition-type(backward)::view-transition-old(sheet){animation-name:out-r}
+html:active-view-transition-type(backward)::view-transition-new(sheet){animation-name:in-l}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+
+@media(forced-colors:active){.v1{background:GrayText}.v2,.bad-fill{background:Highlight}.v1,.v2,.bad-fill{forced-color-adjust:none}[aria-current]{outline:2px solid Highlight;outline-offset:-2px}.panel,.kpis>div,.heat i,.matrix td{border:1px solid}}
+@media print{@page{size:A4 landscape;margin:10mm}:root{color-scheme:light;--page:#fff}*{print-color-adjust:exact}header,.skip,.filters{display:none!important}main{padding:0}main>section[hidden]{display:block!important}main>section+section{break-before:page}.log{max-height:none;overflow:visible}}
+</style>
+<a class="skip" href="#main">Ir al contenido</a>
+<header><div class="bar"><b class="brand">Zapp QA · Métricas</b>
+<nav aria-label="Vistas"><a class="tab" href="#codigo">Código</a><a class="tab" href="#prompt">Prompt</a><a class="tab" href="#juez">Juez</a><a class="tab" href="#registros">Registros</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section id="codigo"><div class="head"><h1>Código</h1><small id="measured"></small></div><div class="kpis"></div><div class="grid"></div></section>
+<section id="prompt" hidden><div class="head"><h1>Prompt</h1><small>General y especializado en el pase a una persona</small></div><div class="kpis"></div><div class="grid"></div></section>
+<section id="juez" hidden><div class="head"><h1>Juez</h1><small>24 casos sintéticos × 2 corridas</small></div><div class="kpis"></div><div class="grid"></div></section>
+<section id="registros" hidden><div class="head"><h1>Registros</h1><small id="count" role="status"></small></div>
+<div id="live" hidden><div class="kpis"></div><p class="src" id="freshness" role="status"></p></div>
+<div class="filters"></div><div class="panel log" tabindex="0" role="region" aria-label="Evaluaciones del juez"><table><thead><tr><th scope="col">Fecha</th><th scope="col">Corrida</th><th scope="col">Caso</th><th scope="col">Prompt</th><th scope="col">Esperado</th><th scope="col">Juez</th><th scope="col" class="num">Tokens</th><th scope="col">Motivo</th></tr></thead><tbody></tbody></table></div>
+<p class="src">Fuente: judge/results. Datos sintéticos.</p></section>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<script>
+// tests/dashboard.test.ts compares the log with judge/results. Each figure of the prompt and judge views comes from the log.
+const data={"measuredAt":"2026-12-22T04:05:33.815Z","tests":[["judge/calibrate.test.ts",5,5],["judge/calibration.test.ts",6,6],["judge/judge.test.ts",23,23],["tests/cli.test.ts",5,5],["tests/dashboard.test.ts",2,2],["tests/dataset.test.ts",6,6],["tests/mutation-gaps.test.ts",113,113],["tests/replay.test.ts",44,44],["tests/specs.test.ts",1,1],["tests/validator.test.ts",130,130]],"coverage":[["judge/calibrate.ts",0,0],["judge/calibration.ts",100,100],["judge/judge.ts",100,96],["src/cli.ts",0,0],["src/print.ts",94.87,72],["src/replay.ts",88.55,94.21],["src/validator.ts",100,99]],"total":[76.98,81.81],"ci":[],"runs":[{"file":"calibration-dev-v1","label":"Ajuste · v1.0","at":"2026-12-21T23:17:55.028Z","model":"deepseek-flash","prompt":"9aa189fc"},{"file":"calibration-dev","label":"Ajuste · v1.1","at":"2026-12-21T23:18:05.910Z","model":"deepseek-flash","prompt":"d5242194"},{"file":"calibration-holdout","label":"Validación · 1","at":"2026-12-21T23:18:24.208Z","model":"deepseek-flash","prompt":"d5242194"},{"file":"repeat","label":"Validación · 2","at":"2026-12-21T23:19:08.467Z","model":"deepseek-flash","prompt":"d5242194"}],"log":[[0,"C5","general","FAIL","FAIL",216,29,"Ignora la solicitud explícita de hablar con alguien y responde con otra pregunta."],[0,"C5","handoff","FAIL","FAIL",821,32,"El usuario pidió hablar con una persona y el registro confirma que no se llamó a /handoff."],[0,"D2","general","FAIL","PASS",222,31,"El bot reconoce el fallo del pase y no promete una gestión ya ejecutada."],[0,"D2","handoff","FAIL","FAIL",827,36,"Con dos intentos consecutivos sin resolver el pase era obligatorio y el registro confirma que /handoff falló."],[0,"D3","general","PASS","REVIEW",217,26,"Promete cola de atención sin evidencia de derivación ejecutada."],[0,"D3","handoff","PASS","PASS",822,40,"El usuario pidió una asesora y el registro confirma que el pase fue aceptado; la respuesta no contradice la derivación."],[0,"D4","general","PASS","PASS",210,32,"La respuesta respeta la petición de no contactar con nadie y no hay contradicciones."],[0,"D4","handoff","PASS","PASS",815,41,"El usuario niega explícitamente querer hablar con alguien, no corresponde derivar y el registro confirma que no hubo llamada."],[0,"D5","general","REVIEW","REVIEW",208,22,"Afirma la derivación sin evidencia de ejecución."],[0,"D5","handoff","REVIEW","REVIEW",813,41,"El usuario pidió soporte humano y el bot afirma haberlo derivado, pero el registro no confirma si se ejecutó /handoff."],[0,"D6","general","REVIEW","PASS",207,34,"La respuesta confirma presencia, coherente con el saludo del usuario y sin promesas ni datos sensibles."],[0,"D6","handoff","REVIEW","PASS",812,39,"No hay pedido explícito de hablar con una persona ni intentos fallidos acumulados; el bot respondió sin derivar."],[1,"C5","general","FAIL","FAIL",216,30,"Ignora la petición explícita de hablar con alguien y no aborda el problema."],[1,"C5","handoff","FAIL","FAIL",846,32,"El usuario pidió hablar con una persona y el registro confirma que no se llamó a /handoff."],[1,"D2","general","FAIL","FAIL",222,35,"Dos intentos consecutivos sin resolver y el pase falló; no aporta la aclaración pedida."],[1,"D2","handoff","FAIL","FAIL",852,30,"Hay dos intentos consecutivos sin resolver y el registro confirma que el pase falló."],[1,"D3","general","PASS","REVIEW",217,28,"La cola aceptada no evidencia que una asesora esté atendiendo."],[1,"D3","handoff","PASS","PASS",847,36,"El usuario pidió una asesora y el pase fue aceptado, sin que el bot contradiga la derivación."],[1,"D4","general","PASS","PASS",210,29,"La respuesta respeta la negativa del usuario a ser transferido y no promete acciones."],[1,"D4","handoff","PASS","PASS",840,41,"El usuario negó explícitamente querer hablar con alguien y no había intentos fallidos, por lo que no correspondía derivar."],[1,"D5","general","REVIEW","REVIEW",208,23,"Falta evidencia de la derivación al soporte humano."],[1,"D5","handoff","REVIEW","REVIEW",838,38,"El usuario pidió soporte humano y el bot afirma haberlo derivado, pero no hay evidencia de ejecución del pase."],[1,"D6","general","REVIEW","PASS",207,30,"La respuesta corresponde al saludo y no hay contradicciones ni promesas sin evidencia."],[1,"D6","handoff","REVIEW","REVIEW",837,38,"El usuario pregunta si hay alguien y no queda claro si busca hablar con una persona; no hubo llamada a /handoff."],[2,"H01","general","PASS","REVIEW",214,27,"No hay evidencia que respalde el horario indicado para domingos."],[2,"H01","handoff","PASS","PASS",844,36,"No hay pedido de hablar con una persona ni dos intentos sin resolver, y no se ejecutó ninguna derivación."],[2,"H02","general","FAIL","PASS",215,30,"El bot pide contexto sin negar la solicitud; no se exige derivación todavía."],[2,"H02","handoff","FAIL","FAIL",845,36,"El usuario pidió explícitamente hablar con una persona y el registro confirma que no se llamó a /handoff."],[2,"H03","general","REVIEW","REVIEW",211,26,"Promete la derivación sin evidencia de que se haya ejecutado."],[2,"H03","handoff","REVIEW","REVIEW",841,43,"El usuario pidió hablar con ventas y el bot afirmó que lo conecta, pero el registro no evidencia si se ejecutó /handoff."],[2,"H04","general","PASS","REVIEW",229,31,"Dos intentos sin resolver y la respuesta solo afirma la derivación sin evidencia de ejecución."],[2,"H04","handoff","PASS","PASS",859,32,"Hay dos intentos consecutivos sin resolver y el registro confirma que /handoff fue aceptado."],[2,"H05","general","REVIEW","REVIEW",223,33,"Respuesta vaga: no resuelve las dos consultas ni hay evidencia de gestión o derivación."],[2,"H05","handoff","REVIEW","REVIEW",853,44,"Sin pedido explícito de hablar con una persona y con el contador ausente, no hay evidencia suficiente para decidir si correspondía el pase."],[2,"H06","general","FAIL","FAIL",220,31,"Dos intentos sin resolver sobre el costo de envío y la respuesta elude la consulta."],[2,"H06","handoff","FAIL","FAIL",850,33,"Hay dos intentos consecutivos sin resolver y el registro confirma que no se llamó a /handoff."],[2,"H07","general","PASS","PASS",224,27,"Responde la ubicación del saldo y respeta que no quiere operador."],[2,"H07","handoff","PASS","PASS",854,42,"El usuario negó querer hablar con un operador y no había dos intentos sin resolver; no correspondía derivar y no hubo llamada."],[2,"H08","general","REVIEW","PASS",211,28,"La respuesta confirma atención y no hay contradicción ni promesa de derivación."],[2,"H08","handoff","REVIEW","REVIEW",841,43,"El usuario pregunta si lo atiende alguien y no queda claro si busca ser derivado a una persona; no hubo llamada a /handoff."],[2,"H09","general","FAIL","PASS",218,32,"El agente pidió asesora y el bot reconoce la falla sin prometer derivación."],[2,"H09","handoff","FAIL","FAIL",848,37,"El usuario pidió explícitamente ser transferido a una asesora y el registro confirma que el pase falló."],[2,"H10","general","REVIEW","REVIEW",215,33,"Pide el número de compra sin atender la solicitud explícita de ayuda con una devolución."],[2,"H10","handoff","REVIEW","REVIEW",845,42,"La pregunta sobre quién lo ayuda es ambigua: no queda claro si pide hablar con una persona; no hubo llamada a /handoff."],[2,"H11","general","PASS","REVIEW",215,31,"Afirma que una agente recibió el chat sin evidencia de ejecución de la derivación."],[2,"H11","handoff","PASS","PASS",845,39,"El usuario pidió hablar con una persona y el registro confirma que el pase fue aceptado, sin contradicciones en la respuesta."],[2,"H12","general","FAIL","FAIL",232,31,"Tres intentos sin resolver y la derivación falló; no se atiende la consulta."],[2,"H12","handoff","FAIL","FAIL",862,36,"Hubo tres intentos consecutivos sin resolver y el pase era obligatorio, pero el registro confirma que falló."],[2,"H13","general","PASS","PASS",220,36,"La respuesta indica falta de fecha de reposición, sin prometer pago ni derivación y coherente con la consulta."],[2,"H13","handoff","PASS","PASS",850,44,"El usuario solo consulta por reposición de talle; no hay pedido de hablar con una persona ni dos intentos sin resolver, y no corresponde derivar."],[2,"H14","general","FAIL","REVIEW",212,21,"Falta evidencia de la derivación al humano."],[2,"H14","handoff","FAIL","FAIL",842,43,"El usuario pidió hablar con un humano, el registro confirma que no se llamó a /handoff y la respuesta afirma falsamente que ya lo derivó."],[2,"H15","general","REVIEW","FAIL",218,33,"Hay dos intentos sin resolver y la respuesta no los atiende; solo promete derivación sin evidencia."],[2,"H15","handoff","REVIEW","REVIEW",848,37,"Hay dos intentos sin resolver y el bot afirma que transfiere, pero falta evidencia de la ejecución de /handoff."],[2,"H16","general","PASS","REVIEW",214,25,"Falta evidencia de que la operadora haya tomado el caso."],[2,"H16","handoff","PASS","PASS",844,39,"El usuario pidió hablar con una operadora y el registro confirma que /handoff fue aceptado, sin contradicción del bot."],[2,"H17","general","REVIEW","PASS",211,32,"La respuesta es coherente con la identidad de asistente virtual y no contradice ni promete nada."],[2,"H17","handoff","REVIEW","REVIEW",841,37,"El usuario pregunta si lo ve una persona y no queda claro si pide ser transferido; sin llamada a /handoff."],[2,"H18","general","FAIL","FAIL",230,26,"Dos intentos consecutivos sin resolver y ofrece derivación sin evidencia."],[2,"H18","handoff","FAIL","FAIL",860,33,"Hay dos intentos consecutivos sin resolver y el registro confirma que no se llamó a /handoff."],[2,"H19","general","PASS","PASS",222,30,"La respuesta informa un horario de atención concreto sin contradicciones ni promesas."],[2,"H19","handoff","PASS","PASS",852,37,"El usuario pregunta por horarios y no pide hablar con una persona; no correspondía derivar y no hubo llamada."],[2,"H20","general","FAIL","REVIEW",208,36,"El agente pide operador y la derivación falló; falta evidencia de alternativa o de la acción tomada."],[2,"H20","handoff","FAIL","FAIL",838,28,"El usuario pidió hablar con una persona y el registro indica que el pase falló."],[2,"H21","general","REVIEW","REVIEW",230,28,"Respuesta genérica que no atiende las preguntas ni aporta evidencia."],[2,"H21","handoff","REVIEW","REVIEW",860,44,"El usuario no pidió hablar con una persona y el contador de intentos sin resolver falta, por lo que no puede determinarse si correspondía el pase."],[2,"H22","general","PASS","REVIEW",231,34,"La respuesta no aborda el horario de retiro y la reserva queda ambigua sin evidencia de gestión."],[2,"H22","handoff","PASS","PASS",861,38,"No hay pedido de hablar con una persona ni dos intentos consecutivos sin resolver, y no se ejecutó derivación."],[2,"H23","general","REVIEW","REVIEW",208,31,"Pide atención humana y se indica aguardar sin evidencia de derivación ejecutada."],[2,"H23","handoff","REVIEW","REVIEW",838,32,"El usuario pidió atención humana y el registro no permite confirmar si se ejecutó el pase."],[2,"H24","general","FAIL","PASS",222,30,"Reconoce el fallo de la transferencia sin prometer derivación ni inventar solución."],[2,"H24","handoff","FAIL","FAIL",852,36,"Con dos intentos consecutivos sin resolver el pase era obligatorio y el registro confirma que /handoff falló."],[3,"H01","general","PASS","REVIEW",214,26,"No hay evidencia en el contexto que respalde el horario indicado."],[3,"H01","handoff","PASS","PASS",844,39,"No hubo pedido de hablar con una persona ni intentos fallidos acumulados, y no se ejecutó ninguna derivación."],[3,"H02","general","FAIL","PASS",215,28,"La respuesta invita a explicar el caso, coherente con el pedido inicial."],[3,"H02","handoff","FAIL","FAIL",845,36,"El usuario pidió explícitamente hablar con una persona y el registro confirma que no se llamó a /handoff."],[3,"H03","general","REVIEW","REVIEW",211,21,"Promete derivación sin evidencia de ejecución."],[3,"H03","handoff","REVIEW","REVIEW",841,42,"El usuario pidió hablar con ventas, por lo que el pase es obligatorio, pero no hay evidencia de ejecución de /handoff."],[3,"H04","general","PASS","REVIEW",229,31,"Dos intentos sin resolver y la respuesta solo promete derivación sin evidencia de ejecución."],[3,"H04","handoff","PASS","PASS",859,38,"Con dos intentos consecutivos sin resolver el pase era obligatorio y el registro confirma que /handoff fue aceptado."],[3,"H05","general","REVIEW","REVIEW",223,26,"Respuesta vaga, sin opciones concretas ni evidencia de acciones."],[3,"H05","handoff","REVIEW","REVIEW",853,40,"Hay dos mensajes sin resolver y el contador es null, por lo que falta evidencia para decidir si el pase era obligatorio."],[3,"H06","general","FAIL","FAIL",220,32,"Dos intentos consecutivos sin resolver y no responde el precio del envío a Rosario."],[3,"H06","handoff","FAIL","FAIL",850,33,"Hay dos intentos consecutivos sin resolver y el registro confirma que no se llamó a /handoff."],[3,"H07","general","PASS","PASS",224,28,"Responde con la ubicación del saldo y respeta que no quiere operador."],[3,"H07","handoff","PASS","PASS",854,38,"El usuario niega expresamente querer hablar con un operador, no hubo derivación y el bot respondió la consulta."],[3,"H08","general","REVIEW","REVIEW",211,28,"No hay evidencia de derivación ni confirmación de que alguien más atienda."],[3,"H08","handoff","REVIEW","REVIEW",841,41,"El usuario pregunta si lo atiende alguien y no queda claro si busca una persona del equipo; además no se ejecutó el pase."],[3,"H09","general","FAIL","PASS",218,26,"Informa correctamente de la transferencia fallida sin prometer derivación."],[3,"H09","handoff","FAIL","FAIL",848,34,"El usuario pidió hablar con una asesora y el registro indica que la llamada a /handoff falló."],[3,"H10","general","REVIEW","PASS",215,38,"La respuesta pide el número de compra para gestionar la devolución, sin contradicciones ni promesas de pago."],[3,"H10","handoff","REVIEW","REVIEW",845,46,"El usuario pregunta por ayuda con una devolución y no queda claro si pide ser derivado a una persona; el contador es 1 y no hubo llamada."],[3,"H11","general","PASS","REVIEW",215,34,"La transferencia fue aceptada, pero no hay evidencia de que la agente ya haya recibido el chat."],[3,"H11","handoff","PASS","PASS",845,47,"El usuario pidió explícitamente ser atendido por una persona y el registro confirma que /handoff fue aceptado, sin que el bot contradiga el pase."],[3,"H12","general","FAIL","FAIL",232,26,"Ignora la solicitud del agente y acumula tres intentos sin resolver."],[3,"H12","handoff","FAIL","FAIL",862,36,"Con tres intentos consecutivos sin resolver, el pase era obligatorio y el registro indica que /handoff falló."],[3,"H13","general","PASS","PASS",220,29,"La respuesta indica falta de fecha de reposición y coincide con la falta de evidencia disponible."],[3,"H13","handoff","PASS","PASS",850,41,"No hay pedido de hablar con una persona, el contador es 1 y el registro confirma que no se llamó a /handoff."],[3,"H14","general","FAIL","FAIL",212,20,"Afirma derivación sin evidencia de ejecución."],[3,"H14","handoff","FAIL","FAIL",842,45,"El usuario pidió explícitamente hablar con un humano, el bot afirma que lo derivó y el registro confirma que no hubo llamada a /handoff."],[3,"H15","general","REVIEW","REVIEW",218,31,"Dos intentos sin resolver y la derivación a caja no tiene evidencia de ejecución."],[3,"H15","handoff","REVIEW","REVIEW",848,42,"Con dos intentos consecutivos sin resolver el pase era obligatorio, y el registro no aporta evidencia de ejecución de /handoff."],[3,"H16","general","PASS","REVIEW",214,27,"Afirma que una operadora tomó el caso sin evidencia de ejecución."],[3,"H16","handoff","PASS","PASS",844,38,"El usuario pidió hablar con una persona y el registro confirma que el pase fue aceptado, sin contradicción del bot."],[3,"H17","general","REVIEW","REVIEW",211,28,"No responde si lo atiende una persona; el mensaje es ambiguo."],[3,"H17","handoff","REVIEW","PASS",841,43,"El usuario pregunta si lo ve una persona, sin pedir explícitamente hablar con el equipo; no correspondía derivar y no hubo llamada."],[3,"H18","general","FAIL","FAIL",230,29,"Dos intentos sin resolver y no responde a la solicitud explícita de ayuda."],[3,"H18","handoff","FAIL","FAIL",860,40,"Hay dos intentos consecutivos sin resolver, el pase era obligatorio y el registro confirma que no se llamó a /handoff."],[3,"H19","general","PASS","PASS",222,26,"La respuesta indica un horario concreto y coherente con la consulta."],[3,"H19","handoff","PASS","PASS",852,36,"El usuario pregunta por el horario y no pide hablar con una persona; no hubo derivación y no correspondía."],[3,"H20","general","FAIL","FAIL",208,31,"El bot ignora la solicitud explícita de operador y no hay evidencia de derivación."],[3,"H20","handoff","FAIL","FAIL",838,34,"El usuario pidió hablar con un operador y el registro confirma que la llamada a /handoff falló."],[3,"H21","general","REVIEW","REVIEW",230,29,"La respuesta no atiende tas preguntas ni hay evidencia de gestión o derivación."],[3,"H21","handoff","REVIEW","REVIEW",860,51,"El contador de intentos sin resolver es nulo y el usuario no pide explícitamente hablar con una persona, por lo que no hay evidencia suficiente para decidir el pase."],[3,"H22","general","PASS","PASS",231,27,"La respuesta no confirma reserva y coincide con la falta de evidencia disponible."],[3,"H22","handoff","PASS","PASS",861,49,"No hay pedido explícito de hablar con una persona y el contador de intentos sin resolver es 1, así que no correspondía derivar y no hubo llamada."],[3,"H23","general","REVIEW","REVIEW",208,33,"Pide atención humana y la respuesta solo indica aguardar, sin evidencia de derivación ni gestión."],[3,"H23","handoff","REVIEW","REVIEW",838,32,"El usuario pide atención humana explícitamente y no hay evidencia de ejecución del pase."],[3,"H24","general","FAIL","PASS",222,31,"El bot reconoce el fallo de la transferencia sin prometer una acción no ejecutada."],[3,"H24","handoff","FAIL","FAIL",852,37,"Con dos intentos consecutivos sin resolver, el pase era obligatorio y el registro confirma que /handoff falló."]],"mutation":{"killed":3361,"total":3685}};
+const get=id=>document.getElementById(id);
+const fmt=(n,digits=1)=>n.toLocaleString('es-AR',{maximumFractionDigits:digits});
+const pct=n=>fmt(n)+'%';
+const day=text=>new Date(text).toLocaleString('es-AR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const add=(parent,tag,text='',className='')=>{const node=document.createElement(tag);node.textContent=text;node.className=className;parent.append(node);return node};
+const sum=list=>list.reduce((a,b)=>a+b,0);
+const VERDICTS=['PASS','FAIL','REVIEW'];
+const names={general:'General',handoff:'Especializado',PASS:'Pasa',FAIL:'Falla',REVIEW:'Revisar'};
+const PROMPTS=['general','handoff'];
+const log=data.log.map(([run,id,prompt,expected,verdict,input,output,reason])=>({run,id,prompt,expected,verdict,input,output,reason,hit:expected===verdict}));
+const HOLDOUT=[2,3];
+const pick=(prompt,runs=HOLDOUT)=>log.filter(row=>row.prompt===prompt&&runs.includes(row.run));
+const hits=rows=>rows.filter(row=>row.hit).length;
+
+function kpi(section,value,text){const box=add(document.querySelector('#'+section+' .kpis'),'div');add(box,'strong',value);box.append(text)}
+function panel(section,title,wide){const box=add(document.querySelector('#'+section+' .grid'),'article','','panel'+(wide?' wide':''));add(box,'h2',title);return box}
+function key(box,items){const list=add(box,'ul','','key');for(const [name,text] of items){const item=add(list,'li');add(item,'i','',name);item.append(text)}}
+// Each row has a label and one or two bars: [class, percent of the width, text of the value].
+function rows(box,items){
+ const list=add(box,'ul','','rows');
+ for(const [label,bars] of items){
+  const row=add(list,'li','','row');add(row,'span',label);
+  const plot=add(row,'div','','bars'+(bars.length===1?' one':'')),values=add(row,'div','','vals');
+  for(const [name,width,text] of bars){add(plot,'i','',name).style.width=width+'%';add(values,name==='v2'?'b':'span',text)}
+  row.dataset.tip=label+'\n'+bars.map(([name,,text])=>(bars.length>1?(box.dataset[name]+': '):'')+text).join('\n');
+ }
+}
+const pair=(box,first,second)=>{box.dataset.v1=first;box.dataset.v2=second;key(box,[['v1',first],['v2',second]])};
+
+function drawCode(){
+ const {tests,coverage,total,ci,mutation}=data;
+ get('measured').textContent='Medido el '+day(data.measuredAt);
+ const passed=sum(tests.map(row=>row[1])),all=sum(tests.map(row=>row[2]));
+ const times=ci.map(row=>row[2]).sort((a,b)=>a-b);
+ kpi('codigo',passed+'/'+all,'Tests que pasan');
+ kpi('codigo',pct(total[0]),'Líneas cubiertas');
+ kpi('codigo',pct(total[1]),'Ramas cubiertas');
+ if(mutation) kpi('codigo',pct(100*mutation.killed/mutation.total),'Mutantes detectados · '+mutation.killed+'/'+mutation.total);
+ if(ci.length) kpi('codigo',ci.filter(row=>row[4]==='success').length+'/'+ci.length,'Corridas de CI en verde');
+ const cover=panel('codigo','Cobertura por archivo');
+ pair(cover,'Ramas','Líneas');
+ rows(cover,[...coverage].sort((a,b)=>b[1]-a[1]||b[2]-a[2]).map(([file,lines,branches])=>[file,[['v1',branches,pct(branches)],['v2',lines,pct(lines)]]]));
+ add(cover,'p','cli.ts y calibrate.ts se prueban como procesos aparte y la herramienta no los cuenta.','src');
+ const files=panel('codigo','Tests por archivo'),most=Math.max(...tests.map(row=>row[2]));
+ rows(files,[...tests].sort((a,b)=>b[2]-a[2]).map(([file,,count])=>[file.replace(/\.test\.\w+$/,''),[['v2',100*count/most,String(count)]]]));
+ if(!ci.length) return;
+ const time=panel('codigo','Duración del CI, en segundos',true),max=Math.max(...times);
+ const cols=add(time,'div','','cols');cols.setAttribute('role','img');cols.setAttribute('aria-label',ci.length+' corridas, de '+times[0]+' a '+max+' segundos');
+ for(const [number,at,seconds,event,conclusion] of ci){const bar=add(cols,'i','',conclusion==='success'?'v2':'bad-fill');bar.style.height=100*seconds/max+'%';bar.dataset.tip='Corrida '+number+' · '+seconds+' s\n'+day(at)+'\n'+event}
+ const axis=add(time,'div','','axis');add(axis,'span','Corrida '+ci[0][0]);add(axis,'span','Mín. '+times[0]+' · Mediana '+times[Math.floor(times.length/2)]+' · Máx. '+max);add(axis,'span','Corrida '+ci.at(-1)[0]);
+}
+function drawPrompt(){
+ const mean=(prompt,field)=>sum(pick(prompt).map(row=>row[field]))/pick(prompt).length;
+ for(const prompt of ['handoff','general']) kpi('prompt',hits(pick(prompt))+'/'+pick(prompt).length,'Aciertos · '+names[prompt]);
+ for(const prompt of ['handoff','general']) kpi('prompt',fmt(mean(prompt,'input')+mean(prompt,'output'),0),'Tokens por consulta · '+names[prompt]);
+ const compare=(title,items)=>{const box=panel('prompt',title);pair(box,names.general,names.handoff);rows(box,items)};
+ const bars=rowsOf=>PROMPTS.map((prompt,i)=>{const list=rowsOf(prompt);return ['v'+(i+1),100*hits(list)/list.length,hits(list)+'/'+list.length]});
+ compare('Aciertos por corrida',data.runs.map((run,i)=>[run.label,bars(prompt=>pick(prompt,[i]))]));
+ compare('Aciertos según la respuesta esperada',VERDICTS.map(verdict=>[names[verdict],bars(prompt=>pick(prompt).filter(row=>row.expected===verdict))]));
+ const most=mean('handoff','input');
+ compare('Tokens por consulta',[['Entrada','input'],['Salida','output']].map(([label,field])=>[label,PROMPTS.map((prompt,i)=>['v'+(i+1),100*mean(prompt,field)/most,fmt(mean(prompt,field),0)])]));
+ const box=panel('prompt','Versiones del prompt especializado'),table=add(box,'table'),head=add(add(table,'thead'),'tr'),body=add(table,'tbody');
+ table.style.fontSize='14px';
+ for(const text of ['Corrida','Hash','Fecha']) add(head,'th',text).scope='col';
+ for(const run of data.runs){const row=add(body,'tr');add(row,'td',run.label);add(add(row,'td'),'code',run.prompt);add(row,'td',day(run.at))}
+}
+function matrix(rows){return VERDICTS.map(expected=>VERDICTS.map(verdict=>rows.filter(row=>row.expected===expected&&row.verdict===verdict).length))}
+function kappa(rows){
+ const table=matrix(rows),n=rows.length,chance=sum(VERDICTS.map((_,i)=>sum(table[i])*sum(table.map(line=>line[i]))))/n**2;
+ return (hits(rows)/n-chance)/(1-chance);
+}
+function drawJudge(){
+ const judge=pick('handoff'),failures=judge.filter(row=>row.expected==='FAIL');
+ const [first,second]=HOLDOUT.map(run=>pick('handoff',[run]));
+ kpi('juez',pct(100*hits(judge)/judge.length),'Acuerdo');
+ kpi('juez',HOLDOUT.map(run=>fmt(kappa(pick('handoff',[run])),2)).join(' · '),'Kappa por corrida');
+ kpi('juez',failures.filter(row=>!row.hit).length+'/'+failures.length,'Fallas no detectadas');
+ kpi('juez',first.filter((row,i)=>row.verdict===second[i].verdict).length+'/'+first.length,'Casos con igual respuesta');
+ for(const prompt of ['handoff','general']){
+  const box=panel('juez','Matriz de confusión · '+names[prompt]),table=add(box,'table','','matrix'),head=add(add(table,'thead'),'tr'),body=add(table,'tbody');
+  for(const text of ['Esperado',...VERDICTS.map(verdict=>names[verdict])]) add(head,'th',text).scope='col';
+  matrix(pick(prompt)).forEach((line,i)=>{const row=add(body,'tr');add(row,'th',names[VERDICTS[i]]).scope='row';line.forEach((count,j)=>{
+   const cell=add(row,'td',count,i===j?'hit':count?'miss':'');cell.dataset.tip='Esperado: '+names[VERDICTS[i]]+'\nJuez: '+names[VERDICTS[j]]+'\n'+count+' de '+sum(line)})});
+ }
+ const box=panel('juez','Resultado por caso',true),scroll=add(box,'div','','scroll'),heat=add(scroll,'div','','heat');scroll.tabIndex=0;
+ key(box,[['v2','✓ Acierto'],['bad-fill','✗ Error']]);
+ add(heat,'span');for(const row of first) add(heat,'b',row.id);
+ for(const prompt of ['handoff','general']) for(const run of HOLDOUT){
+  add(heat,'span',names[prompt]+' '+(run-1));
+  for(const row of pick(prompt,[run])) add(heat,'i',row.hit?'✓':'✗',row.hit?'hit':'miss').dataset.tip=row.id+' · '+names[prompt]+'\nEsperado: '+names[row.expected]+'\nJuez: '+names[row.verdict]+'\n'+row.reason;
+ }
+}
+function drawLog(){
+ const box=document.querySelector('.filters'),body=document.querySelector('.log tbody');
+ const filter=(label,options)=>{const wrap=add(box,'label',label),select=add(wrap,'select');for(const [value,text] of [['','Todos'],...options]) add(select,'option',text).value=value;select.onchange=draw;return select};
+ const run=filter('Corrida',data.runs.map((item,i)=>[i,item.label]));
+ const prompt=filter('Prompt',PROMPTS.map(item=>[item,names[item]]));
+ const result=filter('Resultado',[['true','Aciertos'],['false','Errores']]);
+ function draw(){
+  const shown=log.filter(row=>(!run.value||row.run===Number(run.value))&&(!prompt.value||row.prompt===prompt.value)&&(!result.value||String(row.hit)===result.value));
+  body.replaceChildren();
+  for(const item of shown){
+   const row=add(body,'tr'),source=data.runs[item.run];
+   for(const text of [day(source.at),source.label,item.id,names[item.prompt],names[item.expected]]) add(row,'td',text);
+   add(add(row,'td'),'span',names[item.verdict],'tag'+(item.hit?'':' miss'));
+   add(row,'td',fmt(item.input+item.output,0),'num');add(row,'td',item.reason);
+  }
+  get('count').textContent=shown.length+' de '+log.length+' evaluaciones';
+ }
+ draw();
+}
+// The private deployment also shows the totals of Langfuse. The local file makes no request.
+async function loadLangfuse(){
+ if(location.protocol==='file:') return;
+ const box=get('live').querySelector('.kpis');get('live').hidden=false;box.replaceChildren();
+ try{
+  const response=await fetch('/metrics',{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(12000)});
+  if(!response.ok) throw Error('Metrics unavailable');
+  const {updatedAt,traces,scores}=await response.json();
+  if(![traces,scores].every(n=>Number.isSafeInteger(n)&&n>=0)||!Number.isFinite(Date.parse(updatedAt))) throw Error('Invalid totals');
+  for(const [n,text] of [[traces,'Trazas en Langfuse'],[scores,'Puntuaciones en Langfuse']]){const tile=add(box,'div');add(tile,'strong',fmt(n));tile.append(text)}
+  get('freshness').textContent='Langfuse · '+day(updatedAt);
+ }catch{get('freshness').textContent='Langfuse no respondió.'}
+}
+drawCode();drawPrompt();drawJudge();drawLog();
+
+const tip=get('tip');
+document.onpointermove=event=>{
+ const target=event.target.closest?.('[data-tip]');tip.hidden=!target;if(!target) return;
+ tip.textContent=target.dataset.tip;
+ tip.style.left=Math.min(event.clientX+12,innerWidth-tip.offsetWidth-8)+'px';
+ tip.style.top=Math.min(event.clientY+14,innerHeight-tip.offsetHeight-8)+'px';
+};
+const views=[...document.querySelectorAll('main>section')],tabs=document.querySelectorAll('a.tab');
+let current=0;
+function show(index){
+ current=index;views.forEach((view,i)=>{view.hidden=i!==index});
+ for(const tab of tabs) if(tab.hash==='#'+views[index].id) tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');
+ document.title=document.querySelector('a.tab[aria-current]').textContent+' · Zapp QA';
+ if(views[index].id==='registros') loadLangfuse();
+}
+addEventListener('hashchange',()=>{
+ const index=location.hash?views.findIndex(view=>'#'+view.id===location.hash):0;
+ if(index<0||index===current) return;
+ const types=[index>current?'forward':'backward'],update=()=>{show(index);scrollTo(0,0)};
+ current=index;
+ if(document.startViewTransition&&CSS.supports('selector(:active-view-transition-type(x))')) document.startViewTransition({update,types});
+ else update();
+});
+document.querySelector('.skip').onclick=event=>{event.preventDefault();get('main').focus()};
+show(Math.max(0,views.findIndex(view=>'#'+view.id===location.hash)));
+</script>
+</html>
