@@ -279,3 +279,25 @@ test("a question does not excuse a wrong fee, and a range can have no dollar sig
   for (const range of ["$10 a 2999", "$10  a  $2999", "$10 a$2999"])
     expect(verdicts(`Podés enviar de ${range}`, { status: "ok", amount: "600" })).toEqual(["amount UNVERIFIABLE"]);
 });
+
+test.each([
+  ["El monto es 600 pesos", ["amount UNVERIFIABLE"]],
+  ["Tu envío es de $600 MXN", ["amount UNVERIFIABLE"]],
+  ["Tu envío es de 800 lempiras", ["amount UNVERIFIABLE"]],
+  ["La comisión es de 2.99 quetzales", ["fee UNVERIFIABLE"]],
+  ["El monto es 600 USD", ["amount MATCH"]],
+  ["La comisión es de 2.99 dólares", ["fee MATCH"]],
+  ["Tipo de cambio: 7.65 quetzales", ["rate MATCH"]],
+])("does not compare dollars with another currency: %s", (reply, expected) => {
+  expect(verdicts(reply, { status: "ok", amount: "600", fee: "2.99", rate: "7.65" })).toEqual(expected);
+});
+
+test.each([
+  ["Querés enviar $800?", "UNVERIFIABLE"],
+  ["Listo. Querés enviar $1,000.50 a México? Gracias.", "UNVERIFIABLE"],
+  ["Tu envío es de $800. Confirmás?", "MISMATCH"],
+  ["Tu envío es de $800, confirmás?", "MISMATCH"],
+  ["Tu envío de $800 está listo ¿confirmás?", "MISMATCH"],
+])("reads a question without the opening mark: %s", (reply, verdict) => {
+  expect(verdicts(reply, { status: "ok", amount: "600" })).toEqual([`amount ${verdict}`]);
+});

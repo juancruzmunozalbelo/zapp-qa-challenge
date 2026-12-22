@@ -54,7 +54,7 @@ Ojo con `NO_CLAIM`: solo dice que no había datos de plata para comparar. C5 y C
 
 - No revisa idioma, pase a una persona, vencimiento ni memoria.
 - Reconoce frases explícitas en español. Otra forma de decirlo se le puede escapar, así que un resultado limpio no aprueba la respuesta.
-- Si el monto está en una pregunta («¿Querés enviar $800?») o en un rango, lo manda a revisar.
+- Si el monto está en una pregunta («¿Querés enviar $800?») o en un rango, lo manda a revisar. Lo mismo si el monto o la comisión están en pesos u otra moneda local, porque `/quote` los da en dólares.
 - No busca la cotización: hay que darle cada respuesta junto con la vigente.
 - No está conectado al bot, así que no frena mensajes en producción.
 

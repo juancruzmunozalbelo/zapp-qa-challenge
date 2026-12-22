@@ -84,9 +84,12 @@ function inspect({ id, turn, reply, quote }: Turn): Finding[] {
     const observed = groups.zero ? "0" : digits ? parseNumber(digits) : null;
     const expected = quote.status === "ok" ? quote[field] ?? null : null;
     // "¿Querés enviar $800?" and "Podés enviar de $10 a $2,999" do not state the amount of this transfer.
-    const range = /^\s*a\s*\$?\d/.test(suffix.slice(raw?.[0].length ?? 0));
-    const open = field === "amount" && (range || /¿[^?]*$/.test(reply.slice(0, match.index)));
-    const verdict = observed === null || expected === null ? "UNVERIFIABLE"
+    const rest = suffix.slice(raw?.[0].length ?? 0);
+    const question = /¿[^?]*$/.test(reply.slice(0, match.index)) || /^[^.,;:!¿?\n]*\?/.test(rest);
+    const open = field === "amount" && (question || /^\s*a\s*\$?\d/.test(rest));
+    // The backend gives the amount and the fee in dollars.
+    const otherCurrency = field !== "rate" && !!raw && localMoney.test("0" + rest.match(/^\s*[\p{L}]*/u)![0]);
+    const verdict = observed === null || expected === null || otherCurrency ? "UNVERIFIABLE"
       : observed === normalize(expected) ? "MATCH" : open ? "UNVERIFIABLE" : "MISMATCH";
     results.push({ ...context, field, observed, expected, verdict,
       excerpt: raw ? match[0] + raw[0] : reply });
