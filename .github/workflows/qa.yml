@@ -17,4 +17,5 @@ jobs:
         with:
           node-version-file: .node-version
       - run: npm ci --ignore-scripts
-      - run: npm test -- --passWithNoTests
+      - run: npm run check
+      - run: npm test
