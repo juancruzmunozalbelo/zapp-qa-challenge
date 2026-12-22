@@ -1,0 +1,9 @@
+node_modules/
+reports/
+*.zip
+.env*
+.DS_Store
+
+relay.env
+processed
+coverage/
