@@ -27,19 +27,29 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .node-version
-      - run: npm ci --ignore-scripts
-      - run: npm run check
+      - name: Install the packages
+        run: npm ci --ignore-scripts
+      - name: Check the types
+        run: npm run check
       - name: Run the tests and measure the coverage
         run: >-
           npx vitest run --reporter=default --reporter=json --outputFile.json=reports/tests.json
           --coverage --coverage.reporter=json-summary
           --coverage.include='src/**' --coverage.include='judge/*.ts' --coverage.exclude='**/*.test.ts'
-      - run: npm run demo
+      - name: Evaluate the eight conversations of the exercise
+        shell: bash # Fail this step if the demo fails, not only tee.
+        run: npm run demo | tee reports/demo.txt
       - name: Verify the seeded amount and exchange rate defects
         run: |
           status=0
           node src/cli.ts fixtures/mutations.json > reports/mutations.json || status=$?
           test "$status" = 1
+      - name: Write the summary of the run
+        if: ${{ !cancelled() }}
+        run: |
+          mkdir -p reports
+          node scripts/summary.ts reports/tests.json coverage/coverage-summary.json reports/demo.txt > reports/summary.md
+          cat reports/summary.md >> "$GITHUB_STEP_SUMMARY"
       - name: Evaluate synthetic cases with DeepSeek
         if: github.event_name == 'workflow_dispatch' && inputs.deepseek
         env:
@@ -75,6 +85,7 @@ jobs:
           name: chatbot-qa
           path: |
             reports/*.json
+            reports/summary.md
             dashboard.html
           retention-days: 14
   # GitHub Pages needs a public repository. The page contains the dashboard only.

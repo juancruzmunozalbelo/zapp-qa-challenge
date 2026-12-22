@@ -17,6 +17,7 @@ La respuesta está en [assessment.html](assessment.html), de tres páginas. Acá
 | ¿Qué reglas tiene que cumplir el bot? | [Reglas](reglas.md) |
 | ¿Con qué pruebas se aprueba una versión? | [Plan de pruebas](plan-de-pruebas.md) |
 | ¿Qué tiene que hacer el bot en cada caso? | [Especificaciones](especificaciones.md) |
+| ¿Cómo corren los tests en el pipeline? | [Pipeline](pipeline.md) |
 | ¿Qué revisa el programa que armé (opción A)? | [Validador](validador.md) |
 | ¿Se le puede creer a la IA que revisa los pases (opción B)? | [Juez](juez.md) |
 | ¿Qué no sé y qué le preguntaría a Zapp? | [Límites y preguntas](limites-y-preguntas.md) |

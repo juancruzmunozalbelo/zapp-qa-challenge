@@ -1,5 +1,7 @@
 # ¿Sale la v2 del bot de Zapp?
 
+[![Tests](https://github.com/juancruzmunozalbelo/zapp-qa-challenge/actions/workflows/qa.yml/badge.svg?branch=main)](https://github.com/juancruzmunozalbelo/zapp-qa-challenge/actions/workflows/qa.yml?query=branch%3Amain)
+
 **No, todavía no.** En cinco de las ocho conversaciones del ejercicio, la v2 dice mal un dato de plata, manda un link vencido o no pasa al cliente con una persona.
 En C2, por ejemplo, le dijo al cliente que la comisión era de $2.99 cuando `/quote`, la cotización del backend, había devuelto $0.
 
@@ -18,6 +20,7 @@ Mientras se arregla, dejaría la v1. También falla en el pase a una persona, au
 | 2. Decisión de release | PDF, punto 2 | [decision.md](docs/decision.md) |
 | 3. Diseño de la evaluación | PDF, punto 3 | [plan-de-pruebas.md](docs/plan-de-pruebas.md) |
 | Especificación de cada test | Por regla: dado, cuando, entonces | [especificaciones.md](docs/especificaciones.md) |
+| El pipeline con la corrida de los tests | Corre en cada PR y en `main` | [pipeline.md](docs/pipeline.md) y [una corrida](docs/corrida.md) |
 | 4. Casos adversarios | PDF, punto 4 | [plan-de-pruebas.md](docs/plan-de-pruebas.md) |
 | 5. Código, opción A | [src/validator.ts](src/validator.ts) | [validador.md](docs/validador.md) |
 | 6. Preguntas al equipo | PDF, punto 6 | [limites-y-preguntas.md](docs/limites-y-preguntas.md) |
@@ -54,7 +57,7 @@ Los dos para revisar dependen de algo que la consigna no aclara, como los idioma
 | [docs/](docs/index.md) | Las reglas, los casos y mis decisiones en detalle. |
 | `conductor/` | El plan de trabajo y el registro de decisiones. |
 | `deploy/` | Un visor privado de reportes. No hace falta para evaluar. |
-| `scripts/` | Arma el ZIP, las especificaciones y los datos del dashboard. |
+| `scripts/` | Arma el ZIP, las especificaciones, los datos del dashboard y el resumen de cada corrida. |
 | `.github/` | Los controles que corren en GitHub con cada cambio. |
 
 Las últimas cuatro no van en el ZIP.
