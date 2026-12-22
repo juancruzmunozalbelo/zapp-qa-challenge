@@ -8,6 +8,10 @@
   "scripts": {
     "test": "vitest run",
     "check": "tsc --noEmit",
+    "validate": "node src/cli.ts",
+    "demo": "node src/cli.ts --demo",
+    "replay": "node src/replay.ts",
+    "eval": "node src/cli.ts --deepseek",
     "calibrate": "node judge/calibrate.ts"
   },
   "devDependencies": {
