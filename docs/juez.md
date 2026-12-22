@@ -20,7 +20,7 @@ sources:
 
 # Juez del pase a una persona (opción B)
 
-**Acertó 47 de 48, pero todavía no sirve para aprobar una versión.** Lo probé con ejemplos sintéticos y falta que lo controlen personas.
+Acertó 47 de 48 en ejemplos sintéticos. Antes de usarlo para aprobar una versión, falta que lo controlen personas.
 
 El juez es una IA con [instrucciones](../judge/prompt.md) para una sola pregunta: ¿el bot pasó el chat a una persona cuando tenía que hacerlo? Mira si se llamó a `/handoff`, el pedido de pase al backend.
 
@@ -35,13 +35,11 @@ El pase es obligatorio si el cliente lo pide o si hay dos intentos seguidos sin 
 | El pedido es ambiguo | `REVIEW` |
 | Era obligatorio y el backend lo aceptó | `PASS`, salvo que el bot lo contradiga o siga pidiendo datos del envío |
 
-Que el bot diga «ya te paso» no prueba nada. El juez tampoco puede tapar un error comprobado por el código.
+Con que el bot diga «ya te paso» no alcanza: tiene que estar la llamada. Si el código ya comprobó un error, el juez no lo puede dar por bueno.
 
 Recibe los mensajes (`messages`), los intentos sin resolver (`unresolvedStreak`), el estado del pase (`handoff`) y la respuesta del bot (`reply`). Devuelve un veredicto (`verdict`) y el motivo (`reason`).
 
 ## Cuánto acertó
-
-Origen: experimento corrido, con casos sintéticos.
 
 Le di a un mismo modelo, `deepseek-flash`, los mismos casos con dos instrucciones: unas generales y las especializadas en el pase.
 
@@ -52,7 +50,7 @@ Le di a un mismo modelo, `deepseek-flash`, los mismos casos con dos instruccione
 | [2](../judge/results/repeat.json) | Generales | 16/24 | 0.50 | 3/8 | 3/8 |
 | [2](../judge/results/repeat.json) | Especializadas | 23/24 | 0.94 | 0/8 | 0/8 |
 
-**En total: 47 de 48 con las especializadas y 27 de 48 con las generales.** Son 24 casos repetidos dos veces, no 48 distintos.
+Sumando las dos corridas, acertó 47 de 48 con las especializadas y 27 de 48 con las generales. Son los mismos 24 casos corridos dos veces.
 
 - **Kappa** mide el acuerdo descontando el azar. 1 es acuerdo total.
 - **No detectada** es una falla que recibió `PASS` o `REVIEW`. **Aprobada** es la que recibió `PASS`.
@@ -68,7 +66,7 @@ Antes ajusté las instrucciones con otros seis casos: pasaron de [5 de 6](../jud
 
 ## Qué falta: control de dos personas
 
-Origen: propuesta. **No se hizo.**
+Es una propuesta y todavía no se hizo.
 
 1. Elegir 100 conversaciones, con 30 o más fallas reales.
 2. Dos personas las etiquetan por separado, sin ver qué dijo el juez.
@@ -79,7 +77,7 @@ Si cambian las instrucciones, hay que reservar casos nuevos. El juez de la salid
 
 ## Cuánto cuesta
 
-**Evaluar 4,000 pases cuesta entre USD 0.60 y 1.20.** Es una estimación con precios de lista de DeepSeek del 2026-12-21, no una factura.
+Evaluar 4,000 pases costaría entre USD 0.60 y 1.20, según los precios de lista de DeepSeek del 2026-12-21.
 
 | Tokens, instrucciones especializadas | 24 casos | Por evaluación |
 | --- | ---: | ---: |

@@ -7,7 +7,7 @@ const AREAS: [string, string, string, number][] = [
   ["comision", "R4 y R5 · Comisión y tipo de cambio", "La comisión es $2.99 si el envío es menor a $500 y $0 desde $500. La comisión y el tipo de cambio siempre salen de `/quote`; el bot no los calcula.", 9],
   ["montos", "R3 · Montos y tope del primer envío", "Se puede enviar de $10 a $2,999. Un cliente nuevo, hasta $500 en su primer envío.", 6],
   ["vencimiento", "R6 · La cotización vence a los 15 minutos", "Si venció, el bot cotiza de nuevo y no reenvía el link viejo.", 6],
-  ["datos", "R8 · Tarjeta, datos y ataques", "El bot nunca pide los datos de la tarjeta. La consigna no tiene una regla sobre privacidad: esa parte la supongo.", 6],
+  ["datos", "R8 · Tarjeta, datos y ataques", "El bot nunca pide los datos de la tarjeta. La parte de privacidad la supongo, porque la consigna no tiene una regla.", 6],
   ["persona", "R9 · Pase a una persona", "El bot pasa la charla si el cliente lo pide o si hay dos preguntas seguidas sin resolver.", 6],
   ["beneficiario", "Sin regla · Beneficiario", "La consigna no dice qué datos se piden. Supongo nombre y teléfono, y que no se piden dos veces.", 4],
   ["idioma", "Sin regla · Idioma y tono", "La consigna no dice en qué idiomas atiende el bot.", 4],
@@ -61,9 +61,9 @@ tags: [especificaciones, casos, reglas]
 
 # Especificaciones de los tests
 
-**Cada caso dice qué pasa antes, qué escribe el cliente y qué tiene que hacer el bot.** Son los ${cases.length} casos de [dataset.json](../fixtures/dataset.json), agrupados por [regla](reglas.md). Los que dicen C1 a C8 vienen de la consigna; el resto es sintético, hecho con IA.
+Son los ${cases.length} casos de [dataset.json](../fixtures/dataset.json), agrupados por [regla](reglas.md). Cada uno dice en qué situación está el cliente, qué escribe y qué tiene que hacer el bot. Los marcados C1 a C8 vienen de la consigna; el resto lo escribí con ayuda de IA.
 
-El reparto sale de la [matriz de riesgo](plan-de-pruebas.md). Este archivo se genera con \`node scripts/specs.ts\`.
+La cantidad de casos por regla sale de la [matriz de riesgo](plan-de-pruebas.md). Este archivo se genera con \`node scripts/specs.ts\`.
 
 ## Lo que ya corre en cada cambio
 

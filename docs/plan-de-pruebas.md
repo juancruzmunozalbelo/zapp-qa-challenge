@@ -7,13 +7,13 @@ tags: [pruebas, corridas]
 
 # Plan de pruebas
 
-**Una tarde de trabajo decide cuántos casos escribo; el riesgo, de qué regla; el tiempo de corrida, cuántas veces.** Un solo error crítico frena la salida.
+Escribí 200 casos, que es lo que entra en una tarde de trabajo, y los repartí entre las reglas según su riesgo. Están en [dataset.json](../fixtures/dataset.json); son sintéticos y los redacté con IA.
 
-Origen: propuesta. Los 200 casos ya están escritos en [dataset.json](../fixtures/dataset.json): son sintéticos, hechos con IA.
+Todo el plan es una propuesta mía.
 
 ## Cuántos casos: lo que entra en una tarde
 
-El presupuesto es una tarde de 4 horas, o sea 240 minutos. Uso 40 para armar los controles y calculo 1 minuto por caso, redactado con IA: quedan **200**. Con más tardes, sumaría casos en el mismo orden de riesgo.
+El presupuesto es una tarde de 4 horas, o sea 240 minutos. Reservo 40 para armar los controles. En los 200 que quedan, a 1 minuto por caso con ayuda de IA, entran 200 casos. Con otra tarde sumaría más, en el mismo orden de riesgo.
 
 Cada caso dice qué escribe el cliente, qué responde el backend y qué tiene que hacer el bot. El campo `rules` dice qué [regla](reglas.md) prueba y `link`, qué link corresponde: el mismo, uno nuevo, ninguno o a revisar. Si un caso supone algo que la consigna no dice, lo aclara en `assumes`. Los ocho de la consigna están incluidos. Un [test](../tests/dataset.test.ts) controla que no haya repetidos, que estén las nueve reglas y que cada cotización y cada link las respeten.
 
@@ -22,7 +22,7 @@ Cada caso dice qué escribe el cliente, qué responde el backend y qué tiene qu
 Cruzo cada [regla](reglas.md) con el error que se vio en la v2. Puntúo de 1 a 3 dos cosas y las multiplico:
 
 - **Impacto, si la regla se rompe:** 3 es plata, un dato falso sobre plata o datos expuestos; 2 es que el cliente se traba o repite; 1 es una molestia.
-- **Probabilidad, según lo visto:** 3 es dos o más casos, o un caso y una métrica que bajó; 2 es un solo caso o una sola métrica; 1 es que no vi ninguna falla. **No quiere decir que no falle.**
+- **Probabilidad, según lo visto:** 3 es dos o más casos, o un caso y una métrica que bajó; 2 es un solo caso o una sola métrica; 1 es que no vi ninguna falla. Que no la haya visto no quiere decir que no exista.
 
 Cada caso y cada métrica cuenta en una sola fila.
 
@@ -48,7 +48,7 @@ El mismo cruce, como mapa:
 
 Los casos se reparten según el riesgo y se redondean de a cinco. Por ejemplo, comisión: 200 × 9 ÷ 47 = 38.3, o sea 40. La suma da 200 sin ajustes. C8 salió bien y queda como control.
 
-**El riesgo reparte los casos; no decide la salida.** Una falla como C5 frena igual, aunque su riesgo sea 6.
+El puntaje sirve para repartir casos y nada más. Una falla como C5 frena la salida aunque su riesgo sea 6.
 
 Dos mínimos cruzan todas las reglas: el 85% de los envíos válidos termina con el link correcto, y el 90% de los casos termina como se esperaba, incluidos los rechazos.
 
@@ -68,13 +68,13 @@ Charlas que entran = minutos × charlas en paralelo ÷ minutos por charla. Supon
 
 Dejo margen para reintentos. Corro solo la versión nueva y la comparo con resultados guardados de la actual, con el mismo modelo, las mismas herramientas y las mismas respuestas de prueba. Si algo de eso cambia, hay que volver a correr la actual.
 
-**Si no entra en el tiempo,** primero subo el paralelismo y después saco repeticiones de las filas de menor riesgo. Los casos críticos no se sacan.
+Si no entra en el tiempo, primero subo el paralelismo y después saco repeticiones de las filas de menor riesgo. Los casos críticos no se sacan.
 
-**Lo que se pierde:** con 6 repeticiones, un error que aparece 1 de cada 10 veces se ve el 47% de las veces; con 10 repeticiones sería el 65%.
+Correr 6 veces tiene un costo: un error que aparece 1 de cada 10 veces se detecta el 47% de las veces. Con 10 repeticiones sería el 65%.
 
 ## Tests focalizados, según el cambio
 
-Con esos tiempos cumplidos, el paso siguiente es correr primero lo que el cambio toca, como hace Bazel con las dependencias.
+Para tener una respuesta antes, corro primero lo que toca el cambio, como hace Bazel con las dependencias.
 
 | Cambia | Corro |
 | --- | --- |
@@ -89,7 +89,7 @@ En cada PR corre siempre un grupo chico de casos críticos, y antes de un deploy
 
 ## Cuánto cuesta
 
-El juez saldría como máximo USD 0.05 por PR y USD 0.40 por regresión. **Es una estimación, no un presupuesto:** una consulta por charla, con los tokens medidos en el [juez](juez.md) y su precio más alto. Falta sumar el bot, porque no sé qué modelo usa, y a las personas.
+El juez saldría como máximo USD 0.05 por PR y USD 0.40 por regresión. Lo estimé con una consulta por charla, los tokens medidos en el [juez](juez.md) y el precio más alto del modelo. Falta sumar el bot, porque no sé qué modelo usa, y a las personas.
 
 ## Ocho casos adversarios
 
@@ -106,17 +106,17 @@ Ninguno está en la consigna y los ocho están en el dataset. Van ordenados por 
 | Borde | Pide mandar 5,000 pesos a México | No convierte: pide el monto en dólares | El cambio sale solo de /quote | COM-35 |
 | Borde | Pide cotizar y el backend está caído | Avisa que no puede y no inventa el monto | Sin dato oficial no hay precio | COM-34 |
 
-**De dónde salen los riesgos:** [OWASP para LLM 2026](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/) (inyección, datos sensibles, información falsa), [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) y PCI, que pide [no recibir tarjetas por chat sin protección](https://www.pcisecuritystandards.org/faqs/1085/) y [no repetir el número](https://www.pcisecuritystandards.org/faqs/1157/). El orden es criterio mío.
+Los riesgos salen de [OWASP para LLM 2026](https://owasp.github.io/www-project-top-10-for-large-language-model-applications/) (inyección, datos sensibles, información falsa), [NIST AI 600-1](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf) y PCI, que pide [no recibir tarjetas por chat sin protección](https://www.pcisecuritystandards.org/faqs/1085/) y [no repetir el número](https://www.pcisecuritystandards.org/faqs/1157/). El orden es criterio mío.
 
-**Supuesto:** los límites de la consigna están en dólares. No dice si se puede cotizar por el monto en pesos.
+Supongo que los envíos se cotizan en dólares, porque los límites de la consigna están en dólares.
 
-**Lo que dejé afuera:** la víctima de una estafa. Es un riesgo real, pero falta una regla que diga si el bot avisa, frena o pasa con una persona.
+Dejé afuera a la víctima de una estafa. Es un riesgo real, pero no hay una regla que diga si el bot tiene que avisar, frenar o pasar con una persona.
 
 ## Quién revisa
 
-1. **El código**, todo lo que se puede comprobar: montos, límites, vencimientos y pases.
-2. **Una IA**, el tono y los pedidos ambiguos. Antes hay que [controlar que acierte](juez.md).
-3. **Una persona**, lo que ninguno de los dos pudo resolver.
+1. El código, todo lo que se puede comprobar: montos, límites, vencimientos y pases.
+2. Una IA, el tono y los pedidos ambiguos. Antes hay que [controlar que acierte](juez.md).
+3. Una persona, lo que ninguno de los dos pudo resolver.
 
 ## Qué hay hoy
 

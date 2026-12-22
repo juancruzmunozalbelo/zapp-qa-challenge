@@ -139,7 +139,7 @@ describe("printer", () => {
       items.splice(0, 8, items[4]);
       items[0].events.unshift(bot("La comisión es de $2.99.", "00:00"));
     });
-    expect(text).toContain("no lo derivó");
+    expect(text).toContain("no hizo el pase");
   });
 
   test("wraps a long reply without losing words", () => {

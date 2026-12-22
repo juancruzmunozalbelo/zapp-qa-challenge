@@ -11,13 +11,13 @@ const FIELDS: Record<string, string> = {
   amount: "el monto", fee: "la comisión", rate: "el tipo de cambio", limit: "el límite",
 };
 const REASONS: Record<string, string> = {
-  rejected_quote: "el bot ofreció un enlace de pago para un envío que el backend rechazó",
-  missing_handoff: "el cliente pidió hablar con una persona y el bot no lo derivó",
-  expired_quote: "el bot mandó el enlace con la cotización vencida (vale 15 minutos)",
+  rejected_quote: "el bot ofreció un link de pago para un envío que el backend rechazó",
+  missing_handoff: "el cliente pidió hablar con una persona y el bot no hizo el pase",
+  expired_quote: "el bot mandó el link con la cotización vencida (vale 15 minutos)",
   expiry_boundary: "pasaron justo 15 minutos y la regla no aclara si la cotización todavía vale",
   language_mismatch: "el cliente usó otro idioma; falta definir si el bot debe adaptarse",
   repeated_data_request: "el bot pide un dato que ya tenía; falta saber si debía confirmarlo",
-  unverifiable_claim: "el bot dio un dato de dinero que el backend no confirma",
+  unverifiable_claim: "el bot dio un dato de plata que el backend no confirma",
   mock_conflict: "la respuesta dada en el caso contradice las reglas del backend simulado",
 };
 
@@ -31,8 +31,8 @@ function row(label: string, text: string, start = ""): string[] {
 // Reads the evidence text of replay.ts, for example "/quote ok amount=600 fee=0; /link ok fee=0".
 function backendText({ backend, field }: Shown): string {
   if (backend === "no backend data") return "sin datos para comparar en este caso";
-  if (backend === "/handoff not called") return "no registró ninguna derivación a una persona";
-  if (backend === "/handoff called") return "registró la derivación a una persona";
+  if (backend === "/handoff not called") return "no registró ningún pase a una persona";
+  if (backend === "/handoff called") return "registró el pase a una persona";
   const age = backend.match(/^quote age (.+)$/);
   if (age) return `la cotización ya tenía ${age[1]} minutos`;
   const saved = backend.match(/^beneficiary (name|phone) given at (.+)$/);
@@ -40,7 +40,7 @@ function backendText({ backend, field }: Shown): string {
   return backend.split("; ").map((call) => {
     const [name, status, ...pairs] = call.split(" ");
     const values = Object.fromEntries(pairs.map((pair) => pair.split("=")));
-    const target = name === "/link" ? "el enlace" : "la cotización";
+    const target = name === "/link" ? "el link" : "la cotización";
     if (status === "error") {
       const cause = values.code === "FIRST_TX_LIMIT" ? "supera el límite del primer envío" : values.code;
       return `rechazó ${target}: ${cause}${values.max ? ` (máximo $${values.max})` : ""}`;
@@ -48,7 +48,7 @@ function backendText({ backend, field }: Shown): string {
     const shown = [["amount", "monto $"], ["fee", "comisión $"], ["rate", "tipo de cambio "]]
       .filter(([key]) => values[key!] && (!field || field === key)).map(([key, label]) => label + values[key!]);
     // The link repeats the quote. Show its value only next to a mismatch.
-    if (name === "/link") return field && shown.length ? `enlace con ${shown.join(", ")}` : "";
+    if (name === "/link") return field && shown.length ? `link con ${shown.join(", ")}` : "";
     return shown.join(", ") || "cotización aceptada";
   }).filter(Boolean).join("; ");
 }
@@ -56,7 +56,7 @@ function backendText({ backend, field }: Shown): string {
 function reasonText({ rule, field, reason }: Shown): string {
   if (!rule) return "ningún control encontró un problema";
   if (rule === "financial_mismatch" && field) return `${FIELDS[field]} no coincide`;
-  if (reason.includes("two consecutive unresolved")) return "el bot no resolvió dos consultas seguidas y no derivó al cliente";
+  if (reason.includes("two consecutive unresolved")) return "el bot no resolvió dos consultas seguidas y no hizo el pase";
   return REASONS[rule] ?? reason;
 }
 
@@ -89,7 +89,7 @@ export function caseLines(results: Result[], origin: string, technical = false):
   });
   return [
     `Las ${results.length} conversaciones ${origin}, contra un backend simulado. No es el bot real.`,
-    "(reconstruido) = el ejercicio describe la situación pero no trae la frase del bot; la escribimos.",
+    "(reconstruido) = el ejercicio cuenta la situación sin la frase del bot; esa parte la completé.",
     "",
     ...blocks,
     `Resumen:  ${fail} ${fail === 1 ? "frena" : "frenan"} la salida, ${review} para revisar, ${pass} ${pass === 1 ? "pasa" : "pasan"}`,

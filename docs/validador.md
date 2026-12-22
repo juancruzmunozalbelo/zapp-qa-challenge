@@ -20,9 +20,9 @@ sources:
 
 # Validador de montos (opción A)
 
-**Detecta C1, C2 y C3.** Es lo principal que armé: un [programa](../src/validator.ts) que compara el monto, la comisión y el tipo de cambio que dice el bot con `/quote`, la cotización oficial del backend.
+Es un [programa](../src/validator.ts) que compara el monto, la comisión y el tipo de cambio que dice el bot con `/quote`, la cotización oficial del backend. De los ocho casos, detecta C1, C2 y C3.
 
-No usa IA ni red. Con la misma entrada da siempre el mismo resultado.
+No usa IA ni red, así que con la misma entrada da siempre el mismo resultado.
 
 ## Qué contesta
 
@@ -36,7 +36,7 @@ No usa IA ni red. Con la misma entrada da siempre el mismo resultado.
 
 ## Qué dio
 
-Origen: resultados corridos sobre ejemplos sintéticos ([los ocho casos](../fixtures/conversations.json) y [dos alterados](../fixtures/mutations.json)).
+Lo corrí sobre ejemplos sintéticos ([los ocho casos](../fixtures/conversations.json) y [dos alterados](../fixtures/mutations.json)).
 
 | Entrada | Resultado |
 | --- | --- |
@@ -48,7 +48,7 @@ Origen: resultados corridos sobre ejemplos sintéticos ([los ocho casos](../fixt
 | C8 con el monto alterado | `MISMATCH`: dijo 250 y era 200 |
 | C2 con el tipo de cambio alterado | `MISMATCH`: dijo 7.56 y era 7.65. La comisión coincide |
 
-**`NO_CLAIM` no es un aprobado.** C5 y C6 dan `NO_CLAIM` y frenan la salida igual.
+Ojo con `NO_CLAIM`: solo dice que no había datos de plata para comparar. C5 y C6 dan `NO_CLAIM` y frenan la salida igual.
 
 ## Qué no hace
 

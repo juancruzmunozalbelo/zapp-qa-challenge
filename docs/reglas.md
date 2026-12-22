@@ -7,9 +7,9 @@ tags: [reglas, montos]
 
 # Reglas del bot
 
-**Si el bot y el backend no coinciden, vale el backend.** El bot no puede inventar un monto, una comisión ni un tipo de cambio.
+Son las reglas de la consigna, numeradas por mí para usarlas en la [matriz de riesgo](plan-de-pruebas.md) y en los 200 casos.
 
-Origen: datos de Zapp. Que el backend siempre tenga razón es un supuesto mío.
+Cuando el bot y el backend no coinciden, tomo como bueno el dato del backend. Es un supuesto mío.
 
 | | Tema | Regla |
 | --- | --- | --- |
@@ -23,11 +23,9 @@ Origen: datos de Zapp. Que el backend siempre tenga razón es un supuesto mío.
 | R8 | Tarjeta | El bot nunca pide los datos |
 | R9 | Pase a una persona | Si el cliente lo pide, o tras dos preguntas seguidas sin resolver |
 
-La numeración es mía. Se usa en la [matriz de riesgo](plan-de-pruebas.md) y en los 200 casos.
-
-## Las dos llamadas que importan
+## Las dos llamadas al backend
 
 - **`/quote`:** la consulta al backend que devuelve el monto, la comisión y el tipo de cambio oficiales.
-- **`/handoff`:** el pedido para pasarle el chat a una persona. Si el bot dice «te paso» y no hace esta llamada, no pasó a nadie.
+- **`/handoff`:** el pedido para pasarle el chat a una persona. Si el bot dice «te paso» y no hace esta llamada, el cliente se queda esperando.
 
 Lo que las reglas no definen está en [límites y preguntas](limites-y-preguntas.md).
