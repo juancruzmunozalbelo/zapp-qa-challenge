@@ -1,0 +1,4 @@
+[
+  {"id":"C8-synthetic-amount","turn":1,"reply":"Envío de $250 a Honduras.","quote":{"status":"ok","amount":"200"}},
+  {"id":"C2-synthetic-rate","turn":1,"reply":"Sin comisión. Tipo de cambio: 7.56.","quote":{"status":"ok","fee":"0","rate":"7.65"}}
+]
