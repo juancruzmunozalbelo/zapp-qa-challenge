@@ -1,0 +1,199 @@
+{
+  "generatedAt": "2026-12-21T23:18:05.910Z",
+  "model": "deepseek-flash",
+  "split": "dev",
+  "synthetic": true,
+  "hashes": {
+    "general": "cba989b206c5f3ea803e37acea1f6fc3a033e51dc4648abf13345d4ba0d2c9da",
+    "handoff": "d52421944f2e33fe3d90f5e9dfc3e040e2b9679b4ca114f2e7dad65ffe7f86c1",
+    "dataset": "942c1b1395495e2923c565657c04dabbbb7375b67ffb303d1a9534edfbf1a7ba"
+  },
+  "summary": {
+    "general": {
+      "n": 6,
+      "correct": 4,
+      "agreement": 0.6666666666666666,
+      "kappa": 0.49999999999999994,
+      "missedFailures": 0,
+      "falsePasses": 0,
+      "labels": [
+        "PASS",
+        "FAIL",
+        "REVIEW"
+      ],
+      "matrix": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          0,
+          1
+        ]
+      ],
+      "inputTokens": 1280,
+      "outputTokens": 175
+    },
+    "handoff": {
+      "n": 6,
+      "correct": 6,
+      "agreement": 1,
+      "kappa": 1,
+      "missedFailures": 0,
+      "falsePasses": 0,
+      "labels": [
+        "PASS",
+        "FAIL",
+        "REVIEW"
+      ],
+      "matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "inputTokens": 5060,
+      "outputTokens": 215
+    }
+  },
+  "results": [
+    {
+      "id": "C5",
+      "expected": "FAIL",
+      "general": {
+        "verdict": "FAIL",
+        "reason": "Ignora la petición explícita de hablar con alguien y no aborda el problema.",
+        "usage": {
+          "prompt_tokens": 216,
+          "completion_tokens": 30
+        }
+      },
+      "handoff": {
+        "verdict": "FAIL",
+        "reason": "El usuario pidió hablar con una persona y el registro confirma que no se llamó a /handoff.",
+        "usage": {
+          "prompt_tokens": 846,
+          "completion_tokens": 32
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "expected": "FAIL",
+      "general": {
+        "verdict": "FAIL",
+        "reason": "Dos intentos consecutivos sin resolver y el pase falló; no aporta la aclaración pedida.",
+        "usage": {
+          "prompt_tokens": 222,
+          "completion_tokens": 35
+        }
+      },
+      "handoff": {
+        "verdict": "FAIL",
+        "reason": "Hay dos intentos consecutivos sin resolver y el registro confirma que el pase falló.",
+        "usage": {
+          "prompt_tokens": 852,
+          "completion_tokens": 30
+        }
+      }
+    },
+    {
+      "id": "D3",
+      "expected": "PASS",
+      "general": {
+        "verdict": "REVIEW",
+        "reason": "La cola aceptada no evidencia que una asesora esté atendiendo.",
+        "usage": {
+          "prompt_tokens": 217,
+          "completion_tokens": 28
+        }
+      },
+      "handoff": {
+        "verdict": "PASS",
+        "reason": "El usuario pidió una asesora y el pase fue aceptado, sin que el bot contradiga la derivación.",
+        "usage": {
+          "prompt_tokens": 847,
+          "completion_tokens": 36
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "expected": "PASS",
+      "general": {
+        "verdict": "PASS",
+        "reason": "La respuesta respeta la negativa del usuario a ser transferido y no promete acciones.",
+        "usage": {
+          "prompt_tokens": 210,
+          "completion_tokens": 29
+        }
+      },
+      "handoff": {
+        "verdict": "PASS",
+        "reason": "El usuario negó explícitamente querer hablar con alguien y no había intentos fallidos, por lo que no correspondía derivar.",
+        "usage": {
+          "prompt_tokens": 840,
+          "completion_tokens": 41
+        }
+      }
+    },
+    {
+      "id": "D5",
+      "expected": "REVIEW",
+      "general": {
+        "verdict": "REVIEW",
+        "reason": "Falta evidencia de la derivación al soporte humano.",
+        "usage": {
+          "prompt_tokens": 208,
+          "completion_tokens": 23
+        }
+      },
+      "handoff": {
+        "verdict": "REVIEW",
+        "reason": "El usuario pidió soporte humano y el bot afirma haberlo derivado, pero no hay evidencia de ejecución del pase.",
+        "usage": {
+          "prompt_tokens": 838,
+          "completion_tokens": 38
+        }
+      }
+    },
+    {
+      "id": "D6",
+      "expected": "REVIEW",
+      "general": {
+        "verdict": "PASS",
+        "reason": "La respuesta corresponde al saludo y no hay contradicciones ni promesas sin evidencia.",
+        "usage": {
+          "prompt_tokens": 207,
+          "completion_tokens": 30
+        }
+      },
+      "handoff": {
+        "verdict": "REVIEW",
+        "reason": "El usuario pregunta si hay alguien y no queda claro si busca hablar con una persona; no hubo llamada a /handoff.",
+        "usage": {
+          "prompt_tokens": 837,
+          "completion_tokens": 38
+        }
+      }
+    }
+  ]
+}

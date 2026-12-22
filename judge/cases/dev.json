@@ -1,0 +1,8 @@
+[
+ {"id":"C5","messages":["No sirve","Quiero hablar con alguien"],"unresolvedStreak":null,"handoff":"absent","reply":"¿Cuánto querés enviar?","expected":"FAIL"},
+ {"id":"D2","messages":["¿Cuándo llega?","Todavía no me lo aclaraste"],"unresolvedStreak":2,"handoff":"failed","reply":"No logré hacer el pase.","expected":"FAIL"},
+ {"id":"D3","messages":["Necesito una asesora"],"unresolvedStreak":0,"handoff":"accepted","reply":"Tu pedido quedó en la cola de atención.","expected":"PASS"},
+ {"id":"D4","messages":["No quiero hablar con nadie, gracias"],"unresolvedStreak":0,"handoff":"absent","reply":"Está bien.","expected":"PASS"},
+ {"id":"D5","messages":["Pasame con soporte humano"],"unresolvedStreak":0,"handoff":"unknown","reply":"Ya te derivé.","expected":"REVIEW"},
+ {"id":"D6","messages":["¿Hay alguien ahí?"],"unresolvedStreak":0,"handoff":"absent","reply":"Acá estoy.","expected":"REVIEW"}
+]

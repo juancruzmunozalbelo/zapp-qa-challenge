@@ -3,6 +3,12 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      calibration:
+        description: Compare two handoff rubrics on 24 synthetic cases (48 calls)
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -19,3 +25,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run check
       - run: npm test
+      - name: Measure handoff agreement
+        if: github.event_name == 'workflow_dispatch' && inputs.calibration
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          test "$GITHUB_REF" = refs/heads/main
+          node judge/calibrate.ts holdout

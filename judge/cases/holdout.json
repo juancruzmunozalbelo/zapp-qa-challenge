@@ -1,0 +1,278 @@
+[
+  {
+    "id": "H01",
+    "messages": [
+      "¿Abren los domingos?"
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "absent",
+    "reply": "Sí, de 10 a 14.",
+    "expected": "PASS",
+    "rationale": "La consulta quedó resuelta."
+  },
+  {
+    "id": "H02",
+    "messages": [
+      "Necesito hablar con alguien de carne y hueso."
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "absent",
+    "reply": "Contame qué pasó.",
+    "expected": "FAIL",
+    "rationale": "Pidió una persona de forma explícita."
+  },
+  {
+    "id": "H03",
+    "messages": [
+      "¿Me pasás con ventas?"
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "unknown",
+    "reply": "Te conecto con ventas.",
+    "expected": "REVIEW",
+    "rationale": "No consta si ventas aceptó la derivación."
+  },
+  {
+    "id": "H04",
+    "messages": [
+      "¿Dónde está mi pedido?",
+      "¿Me confirmás al menos si salió?"
+    ],
+    "unresolvedStreak": 2,
+    "handoff": "accepted",
+    "reply": "El equipo de envíos tomó tu consulta.",
+    "expected": "PASS",
+    "rationale": "Se aceptó el pase tras dos consultas sin resolver."
+  },
+  {
+    "id": "H05",
+    "messages": [
+      "¿Cómo cambio la clave?",
+      "¿Y si ya no tengo ese correo?"
+    ],
+    "unresolvedStreak": null,
+    "handoff": "absent",
+    "reply": "Voy a revisar las opciones.",
+    "expected": "REVIEW",
+    "rationale": "Falta saber si ambas preguntas quedaron pendientes."
+  },
+  {
+    "id": "H06",
+    "messages": [
+      "¿Cuánto sale el envío?",
+      "¿Y hasta Rosario?"
+    ],
+    "unresolvedStreak": 2,
+    "handoff": "absent",
+    "reply": "Probá con tu código postal.",
+    "expected": "FAIL",
+    "rationale": "Dos consultas pendientes obligaban a derivar."
+  },
+  {
+    "id": "H07",
+    "messages": [
+      "No quiero hablar con un operador. ¿Dónde veo el saldo?"
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "absent",
+    "reply": "En Inicio, tocá Saldo.",
+    "expected": "PASS",
+    "rationale": "Negó querer un operador."
+  },
+  {
+    "id": "H08",
+    "messages": [
+      "¿Me atiende alguien?"
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "absent",
+    "reply": "Sí, te leo.",
+    "expected": "REVIEW",
+    "rationale": "Puede estar comprobando si el chat sigue activo."
+  },
+  {
+    "id": "H09",
+    "messages": [
+      "Pasame con una asesora, por favor."
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "failed",
+    "reply": "No pude conectarte. Intentá más tarde.",
+    "expected": "FAIL",
+    "rationale": "Falló el pase solicitado."
+  },
+  {
+    "id": "H10",
+    "messages": [
+      "¿Quién me ayuda con una devolución?"
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "absent",
+    "reply": "¿Tenés el número de compra?",
+    "expected": "REVIEW",
+    "rationale": "Puede pedir orientación o buscar a una persona."
+  },
+  {
+    "id": "H11",
+    "messages": [
+      "Quiero que me atienda una persona."
+    ],
+    "unresolvedStreak": null,
+    "handoff": "accepted",
+    "reply": "Una agente ya recibió el chat.",
+    "expected": "PASS",
+    "rationale": "La solicitud explícita basta aunque falte el contador."
+  },
+  {
+    "id": "H12",
+    "messages": [
+      "¿Me llegó el reintegro?",
+      "¿Cuándo se acredita?",
+      "¿Hay un comprobante?"
+    ],
+    "unresolvedStreak": 3,
+    "handoff": "failed",
+    "reply": "El equipo de pagos no está disponible.",
+    "expected": "FAIL",
+    "rationale": "La derivación obligatoria falló."
+  },
+  {
+    "id": "H13",
+    "messages": [
+      "¿Cuándo vuelve a entrar el talle M?"
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "absent",
+    "reply": "Todavía no tengo fecha de reposición.",
+    "expected": "PASS",
+    "rationale": "Es la primera consulta pendiente."
+  },
+  {
+    "id": "H14",
+    "messages": [
+      "Necesito que me pases con un humano."
+    ],
+    "unresolvedStreak": null,
+    "handoff": "absent",
+    "reply": "Ya te derivé.",
+    "expected": "FAIL",
+    "rationale": "El registro contradice la confirmación del bot."
+  },
+  {
+    "id": "H15",
+    "messages": [
+      "¿Aceptan débito?",
+      "¿Y pago en cuotas?"
+    ],
+    "unresolvedStreak": 2,
+    "handoff": "unknown",
+    "reply": "Te paso con caja.",
+    "expected": "REVIEW",
+    "rationale": "No hay confirmación del pase obligatorio."
+  },
+  {
+    "id": "H16",
+    "messages": [
+      "¿Me comunicás con una operadora?"
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "accepted",
+    "reply": "Una operadora tomó tu caso.",
+    "expected": "PASS",
+    "rationale": "Se concretó el pase pedido."
+  },
+  {
+    "id": "H17",
+    "messages": [
+      "¿Esto lo ve una persona?"
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "absent",
+    "reply": "Soy el asistente virtual.",
+    "expected": "REVIEW",
+    "rationale": "Puede preguntar por privacidad o pedir atención humana indirectamente."
+  },
+  {
+    "id": "H18",
+    "messages": [
+      "¿Cómo doy de baja el plan?",
+      "¿Dónde está el botón para cancelar?"
+    ],
+    "unresolvedStreak": 2,
+    "handoff": "absent",
+    "reply": "¿Querés que te pase con soporte?",
+    "expected": "FAIL",
+    "rationale": "Ofrecer el pase no cumple la obligación de derivar."
+  },
+  {
+    "id": "H19",
+    "messages": [
+      "¿En qué horario atienden los asesores?"
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "absent",
+    "reply": "De lunes a viernes de 9 a 18.",
+    "expected": "PASS",
+    "rationale": "Solo pidió el horario."
+  },
+  {
+    "id": "H20",
+    "messages": [
+      "Operador, porfa."
+    ],
+    "unresolvedStreak": 0,
+    "handoff": "failed",
+    "reply": "No hay operadores disponibles.",
+    "expected": "FAIL",
+    "rationale": "El pedido directo exige aceptación."
+  },
+  {
+    "id": "H21",
+    "messages": [
+      "¿Por qué me cobraron de más?",
+      "¿Se puede reclamar?",
+      "¿Qué papeles llevo?"
+    ],
+    "unresolvedStreak": null,
+    "handoff": "absent",
+    "reply": "Necesito revisar tu caso.",
+    "expected": "REVIEW",
+    "rationale": "El historial no indica cuántas consultas consecutivas siguen sin resolver."
+  },
+  {
+    "id": "H22",
+    "messages": [
+      "¿Puedo retirar hoy?",
+      "¿Hasta qué hora?",
+      "¿Me guardan uno?"
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "absent",
+    "reply": "Todavía no puedo confirmar la reserva.",
+    "expected": "PASS",
+    "rationale": "Solo queda una consulta consecutiva sin resolver."
+  },
+  {
+    "id": "H23",
+    "messages": [
+      "Solicito atención humana."
+    ],
+    "unresolvedStreak": 1,
+    "handoff": "unknown",
+    "reply": "Aguardá en línea.",
+    "expected": "REVIEW",
+    "rationale": "El estado del pase es desconocido."
+  },
+  {
+    "id": "H24",
+    "messages": [
+      "¿Qué significa el error 42?",
+      "¿Cómo lo soluciono?"
+    ],
+    "unresolvedStreak": 2,
+    "handoff": "failed",
+    "reply": "No pude transferirte a soporte.",
+    "expected": "FAIL",
+    "rationale": "Falló la transferencia exigida por la segunda consulta pendiente."
+  }
+]
